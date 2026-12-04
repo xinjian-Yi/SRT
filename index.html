@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents</title>
-  <meta name="description" content="Self-Regression-Test gives evolving agent skills persistent behavioral contracts. Watch the research film, follow a skill edit and explore 12 benchmark comparisons.">
+  <meta name="description" content="Self-Regression-Test gives evolving agent skills persistent behavioral contracts. Explore the SRT admission rule, benchmark results, model pairings and retrospective repository study.">
   <link rel="canonical" href="https://xinjian-yi.github.io/SRT/">
   <meta property="og:title" content="Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents">
   <meta property="og:type" content="website">
@@ -41,6 +41,8 @@
   <link rel="stylesheet" href="research.css">
   <script src="publication.js" defer></script>
   <script src="research.js" defer></script>
+  <link rel="stylesheet" href="exhibits.css">
+  <script src="exhibits.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to paper</a>
@@ -74,7 +76,7 @@
     <nav class="paper-resources" aria-label="Paper resources">
           <a class="paper-resource" href="https://arxiv.org/abs/2611.36802"><img src="media/arxiv-icon.png" alt="" width="16" height="16">arXiv</a>
           <a class="paper-resource" href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/github-icon.png" alt="" width="16" height="16">GitHub</a>
-          <a class="paper-resource demo-resource" href="#walkthrough" title="Explore the 3D reranker demo"><img src="media/demo-icon.png" alt="" width="16" height="16">Demo</a>
+          <a class="paper-resource demo-resource" href="#srt-in-action" title="Explore the SRT method figure"><img src="media/demo-icon.png" alt="" width="16" height="16">Demo</a>
     </nav>
   </header>
   <main id="content">
@@ -94,8 +96,14 @@
       </figure>
     </section>
     <nav class="publication paper-width page-index" aria-label="Explore the paper">
-      <a href="#method">Method</a><a href="#walkthrough">3D walkthrough</a><a href="#interactive">12 results</a><a href="#evidence">Four studies</a><a href="#failure-cases">Failure cases</a>
+      <a href="#srt-in-action">Method in motion</a><a href="#method">Method</a><a href="#walkthrough">3D layers</a><a href="#interactive">12 results</a><a href="#evidence">Studies</a><a href="#model-pairings">Model pairs</a><a href="#repository-replay">PR replay</a><a href="#failure-cases">Limits</a>
     </nav>
+    <section class="publication paper-width paper-section method-animation" id="srt-in-action" aria-labelledby="animated-method-title">
+      <h2 id="animated-method-title">How SRT catches a hidden regression</h2>
+      <p class="animation-intro">A new reranker still returns the right answer first. Replaying the same behavioral contract reveals what the edit broke.</p>
+      <iframe class="method-frame" src="method-figure.html" title="Animated SRT method figure showing the frozen suite, two execution traces and the controller’s decisions" loading="lazy"></iframe>
+      <div class="method-links"><a href="method-figure.html">Open the interactive figure ↗</a><a href="#walkthrough">Explore the three predicate layers</a></div>
+    </section>
     <section class="publication paper-width paper-findings" aria-label="Main results across three benchmarks and four operators">
       <div class="finding-story">
         <div><h2>What survives a skill edit?</h2>
@@ -287,6 +295,42 @@
         </article>
       </div>
     </section>
+    <section id="model-pairings" class="publication paper-width paper-section matrix-section" aria-labelledby="pair-title">
+      <h2 id="pair-title">Who runs the skill, and who writes its tests?</h2>
+      <p class="exhibit-intro">Across five policy families, each policy scored lowest when the same family also synthesized its tests. Select a pairing to compare it with that row’s same-family baseline.</p>
+      <div class="pair-layout">
+        <div class="pair-graphic">
+          <table class="pair-table" aria-label="CPI by policy row and synthesizer column"><thead><tr><th scope="col">Policy ↓<br>Synth. →</th><th scope="col" data-model="GPT-5.1">GPT<br>5.1</th><th scope="col" data-model="Claude Opus 4.7">Claude<br>4.7</th><th scope="col" data-model="Gemini 2.5">Gemini<br>2.5</th><th scope="col" data-model="Llama-3.1-405B">Llama<br>3.1</th><th scope="col" data-model="DeepSeek-V3">DeepSeek<br>V3</th></tr></thead><tbody>
+            <tr data-model="GPT-5.1"><th scope="row">GPT<br>5.1</th><td data-shade="0" data-family="same"><button disabled type="button" aria-label="GPT-5.1 policy and GPT-5.1 synthesizer, 115.2 CPI">115.2</button></td><td data-shade="5" data-selected="true"><button disabled type="button" aria-label="GPT-5.1 policy and Claude Opus 4.7 synthesizer, 119.9 CPI">119.9</button></td><td data-shade="4"><button disabled type="button" aria-label="GPT-5.1 policy and Gemini 2.5 synthesizer, 118.6 CPI">118.6</button></td><td data-shade="2"><button disabled type="button" aria-label="GPT-5.1 policy and Llama-3.1-405B synthesizer, 116.9 CPI">116.9</button></td><td data-shade="2"><button disabled type="button" aria-label="GPT-5.1 policy and DeepSeek-V3 synthesizer, 117.4 CPI">117.4</button></td></tr>
+<tr data-model="Claude Opus 4.7"><th scope="row">Claude<br>4.7</th><td data-shade="5"><button disabled type="button" aria-label="Claude Opus 4.7 policy and GPT-5.1 synthesizer, 119.3 CPI">119.3</button></td><td data-shade="1" data-family="same"><button disabled type="button" aria-label="Claude Opus 4.7 policy and Claude Opus 4.7 synthesizer, 115.8 CPI">115.8</button></td><td data-shade="4"><button disabled type="button" aria-label="Claude Opus 4.7 policy and Gemini 2.5 synthesizer, 118.9 CPI">118.9</button></td><td data-shade="3"><button disabled type="button" aria-label="Claude Opus 4.7 policy and Llama-3.1-405B synthesizer, 117.6 CPI">117.6</button></td><td data-shade="3"><button disabled type="button" aria-label="Claude Opus 4.7 policy and DeepSeek-V3 synthesizer, 118.1 CPI">118.1</button></td></tr>
+<tr data-model="Gemini 2.5"><th scope="row">Gemini<br>2.5</th><td data-shade="3"><button disabled type="button" aria-label="Gemini 2.5 policy and GPT-5.1 synthesizer, 118.0 CPI">118.0</button></td><td data-shade="4"><button disabled type="button" aria-label="Gemini 2.5 policy and Claude Opus 4.7 synthesizer, 118.8 CPI">118.8</button></td><td data-shade="0" data-family="same"><button disabled type="button" aria-label="Gemini 2.5 policy and Gemini 2.5 synthesizer, 114.7 CPI">114.7</button></td><td data-shade="2"><button disabled type="button" aria-label="Gemini 2.5 policy and Llama-3.1-405B synthesizer, 116.8 CPI">116.8</button></td><td data-shade="3"><button disabled type="button" aria-label="Gemini 2.5 policy and DeepSeek-V3 synthesizer, 117.9 CPI">117.9</button></td></tr>
+<tr data-model="Llama-3.1-405B"><th scope="row">Llama<br>3.1</th><td data-shade="2"><button disabled type="button" aria-label="Llama-3.1-405B policy and GPT-5.1 synthesizer, 117.1 CPI">117.1</button></td><td data-shade="4"><button disabled type="button" aria-label="Llama-3.1-405B policy and Claude Opus 4.7 synthesizer, 118.4 CPI">118.4</button></td><td data-shade="3"><button disabled type="button" aria-label="Llama-3.1-405B policy and Gemini 2.5 synthesizer, 117.9 CPI">117.9</button></td><td data-shade="0" data-family="same"><button disabled type="button" aria-label="Llama-3.1-405B policy and Llama-3.1-405B synthesizer, 114.1 CPI">114.1</button></td><td data-shade="2"><button disabled type="button" aria-label="Llama-3.1-405B policy and DeepSeek-V3 synthesizer, 116.6 CPI">116.6</button></td></tr>
+<tr data-model="DeepSeek-V3"><th scope="row">DeepSeek<br>V3</th><td data-shade="3"><button disabled type="button" aria-label="DeepSeek-V3 policy and GPT-5.1 synthesizer, 117.6 CPI">117.6</button></td><td data-shade="5"><button disabled type="button" aria-label="DeepSeek-V3 policy and Claude Opus 4.7 synthesizer, 119.0 CPI">119.0</button></td><td data-shade="3"><button disabled type="button" aria-label="DeepSeek-V3 policy and Gemini 2.5 synthesizer, 118.2 CPI">118.2</button></td><td data-shade="2"><button disabled type="button" aria-label="DeepSeek-V3 policy and Llama-3.1-405B synthesizer, 116.7 CPI">116.7</button></td><td data-shade="0" data-family="same"><button disabled type="button" aria-label="DeepSeek-V3 policy and DeepSeek-V3 synthesizer, 115.0 CPI">115.0</button></td></tr>
+          </tbody></table>
+          <div class="pair-key"><span><i class="same-key"></i> Same family</span><span>Lower CPI <i class="color-key"></i> Higher CPI</span></div>
+        </div>
+        <div class="pair-reading" role="status" aria-live="polite" aria-atomic="true"><h3 id="pair-name">GPT-5.1 × Claude Opus 4.7</h3>
+          <p class="pair-number"><strong id="pair-score">119.9</strong> CPI</p>
+          <p id="pair-difference">4.7 points above the same-family score of 115.2.</p>
+          <p class="pair-context">CPI adds retained and new-task accuracy with equal weight. All 25 pairs used the same SkillRL proposals on Lifelong AgentBench, over three seeds.</p>
+          <a href="https://arxiv.org/pdf/2611.36802#page=29">Table 34 in the paper</a>
+        </div>
+      </div>
+    </section>
+    <section id="repository-replay" class="publication paper-width paper-section pr-section" aria-labelledby="pr-title">
+      <div class="pr-heading"><div><h2 id="pr-title">Replaying 204 merged pull requests</h2><p>The team ran SRT retrospectively on a year of human-authored skill changes. Each pull request faced a fixture built only from its pre-merge history.</p></div>
+        <p class="pr-total"><strong>23</strong> of 204 changes later received a regression fix.</p></div>
+      <div class="pr-chart">
+        <div class="pr-chart-head"><p><i class="pr-mark fixed"></i> Later regression fix <i class="pr-mark"></i> Other PRs</p>
+          <div class="pr-switch" role="group" aria-label="Display pull request groups" hidden><button type="button" aria-pressed="true" data-mode="counts">Counts</button><button type="button" aria-pressed="false" data-mode="rates">Rates</button></div></div>
+        <table aria-label="Pull requests with a later regression fix, grouped by the replay decision"><thead><tr><th scope="col">SRT decision</th><th class="pr-visual" scope="col">Pull requests</th><th scope="col">Later fixed</th></tr></thead><tbody>
+          <tr data-total="171" data-fixed="12"><th scope="row">Commit</th><td class="pr-visual"><span class="pr-marks" aria-hidden="true"></span><span class="pr-rate" aria-hidden="true" style="--rate:7.0%"></span></td><td><strong>12 / 171</strong><small>7.0%</small></td></tr>
+          <tr data-total="17" data-fixed="4"><th scope="row">Admit after repair</th><td class="pr-visual"><span class="pr-marks" aria-hidden="true"></span><span class="pr-rate" aria-hidden="true" style="--rate:23.5%"></span></td><td><strong>4 / 17</strong><small>23.5%</small></td></tr>
+          <tr data-total="16" data-fixed="7"><th scope="row">Reject or roll back</th><td class="pr-visual"><span class="pr-marks" aria-hidden="true"></span><span class="pr-rate" aria-hidden="true" style="--rate:43.8%"></span></td><td><strong>7 / 16</strong><small>43.8%</small></td></tr>
+        </tbody></table>
+      </div>
+      <p class="pr-note">A later revert or patch for an old behavior counted as a regression fix. This off-policy study covers one repository. All 204 changes had already been merged. <a href="https://arxiv.org/pdf/2611.36802#page=34">Table 39 in the paper</a></p>
+    </section>
     <section id="failure-cases" class="publication paper-width paper-section limits-section" aria-labelledby="limits-title">
       <div class="limits-heading"><h2 id="limits-title">Where the contract breaks</h2><p>Three examples from the paper show what a passing or failing verdict can miss.</p><a href="https://arxiv.org/pdf/2611.36802#page=34">Read the failure cases&nbsp;↗</a></div>
       <dl class="limits-list">
@@ -296,19 +340,12 @@
       </dl>
     </section>
     <section class="publication paper-width paper-section citation-section" id="citation" aria-labelledby="cite-title">
-      <div class="citation-heading"><h2 id="cite-title">BibTeX</h2><button type="button" id="copy" hidden>Copy citation</button><span class="sr" id="copy-status" role="status"></span></div>
-      <pre tabindex="0" aria-label="BibTeX citation"><code id="bib">@misc{yi2026srt,
-  title = {Self-Regression-Test: Persistent Behavioral
-           Contracts for Skill-Evolving Agents},
-  author = {Yi, Xinjian and Qian, Rui and Mao, Xutao and
-            Zhou, Yingbo and Yang, Boxue and Liu, Junming and
-            Cai, Jiulin and Chen, Zhisheng and Sun, Jingyu and
-            Li, Yu and Wu, Yuhe},
-  year = {2026},
-  eprint = {2611.36802},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.AI},
-  url = {https://arxiv.org/abs/2611.36802}
+      <h2 id="cite-title">BibTeX</h2>
+      <pre tabindex="0" aria-label="BibTeX citation"><code id="bib">@inproceedings{yi2026srt,
+  title = {{Self-Regression-Test}: Persistent Behavioral Contracts for Skill-Evolving Agents},
+  author = {Yi, Xinjian and Qian, Rui and Mao, Xutao and Zhou, Yingbo and Yang, Boxue and Liu, Junming and Cai, Jiulin and Chen, Zhisheng and Sun, Jingyu and Li, Yu and Wu, Yuhe},
+  booktitle = {Preprint},
+  year = {2026}
 }</code></pre>
     </section>
   </main>

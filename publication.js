@@ -54,24 +54,3 @@ for (const link of document.querySelectorAll('a.zoom')) {
 }
 preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
 preview.addEventListener('close', () => trigger?.focus({preventScroll: true}));
-
-const copy = document.querySelector('#copy');
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.addEventListener('click', async () => {
-    const bib = document.querySelector('#bib');
-    try {
-      await navigator.clipboard.writeText(bib.textContent);
-      document.querySelector('#copy-status').textContent = 'Citation copied.';
-      copy.textContent = 'Copied';
-      setTimeout(() => { copy.textContent = 'Copy citation'; }, 1800);
-    } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(bib);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      document.querySelector('#copy-status').textContent = 'Citation selected. Use your copy shortcut.';
-    }
-  });
-}
