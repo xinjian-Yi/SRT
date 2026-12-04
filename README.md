@@ -1,48 +1,97 @@
-<a href="https://xinjian-yi.github.io/SRT/#film">
-  <picture>
-    <source media="(max-width: 640px)" srcset="media/cover-narrow.png">
-    <img src="media/cover.png" width="100%" alt="Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents. Watch the 75-second paper film.">
-  </picture>
-</a>
+<h1 align="center"><a href="https://xinjian-yi.github.io/SRT/" title="SRT project page"><img src="media/srt-mark.png" height="34" alt="SRT project page"></a> Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents</h1>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.36802"><b>Paper</b></a> &nbsp;·&nbsp;
-  <a href="https://xinjian-yi.github.io/SRT/">Project page</a> &nbsp;·&nbsp;
-  <a href="https://xinjian-yi.github.io/SRT/#film">Watch the film</a> &nbsp;·&nbsp;
-  <a href="SRT/README.md">Code</a> &nbsp;·&nbsp;
-  <a href="SRT_benchmarks/README.md">Benchmark data</a> &nbsp;·&nbsp;
-  <a href="#citation">Cite</a>
+  <a href="https://github.com/xinjian-Yi">Xinjian Yi</a><sup>1</sup>, <a href="mailto:qiianruii@gmail.com">Rui Qian</a><sup>2,*</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mao,+X">Xutao Mao</a><sup>3</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+Y">Yingbo Zhou</a><sup>2</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yang,+B">Boxue Yang</a><sup>4</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+J">Junming Liu</a><sup>5</sup>,<br>
+  <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cai,+J">Jiulin Cai</a><sup>6</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+Z">Zhisheng Chen</a><sup>7</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sun,+J">Jingyu Sun</a><sup>8</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+Y">Yu Li</a><sup>1</sup>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wu,+Y">Yuhe Wu</a><sup>9</sup>
 </p>
 
-**Self-Regression-Test (SRT)** gives each editable agent skill a regression suite built from its own successful and failed runs. The suite follows the skill across versions. Before accepting an edit, SRT replays cached inputs to check whether the new version preserves behaviors that earlier tasks relied on.
+<p align="center">
+  <sup>1</sup> <abbr title="Southeast University">SEU</abbr> &nbsp; <sup>2</sup> <abbr title="Fudan University">FDU</abbr> &nbsp; <sup>3</sup> <abbr title="City University of Hong Kong">CityUHK</abbr> &nbsp; <sup>4</sup> <abbr title="Shanghai Jiao Tong University">SJTU</abbr> &nbsp; <sup>5</sup> <abbr title="Tongji University">Tongji</abbr> &nbsp; <sup>6</sup> <abbr title="University of Science and Technology of China">USTC</abbr> &nbsp; <sup>7</sup> <abbr title="University of the Chinese Academy of Sciences">UCAS</abbr> &nbsp; <sup>8</sup> <abbr title="University of Manchester">UoM</abbr> &nbsp; <sup>9</sup> <abbr title="The Hong Kong University of Science and Technology (Guangzhou)">HKUST(GZ)</abbr><br><sup>*</sup> Corresponding author
+</p>
 
-Xinjian Yi, Rui Qian<sup>*</sup>, Xutao Mao, Yingbo Zhou, Boxue Yang, Junming Liu, Jiulin Cai, Zhisheng Chen, Jingyu Sun, Yu Li, Yuhe Wu  
-<sup>*</sup> Corresponding author
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.36802"><img src="media/link-arxiv.png" height="35" alt="arXiv"></a> &nbsp; <a href="SRT/README.md"><img src="media/link-github.png" height="35" alt="GitHub implementation"></a> &nbsp; <a href="https://xinjian-yi.github.io/SRT/#interactive"><img src="media/link-demo.png" height="35" alt="Interactive demo"></a>
+</p>
 
-## One edit, three checks
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#film"><img src="media/film-poster.jpg" width="100%" alt="Play the 75-second paper film, narrated in Mandarin with English captions."></a>
+</p>
 
-A passage-ranking skill replaces BM25 with a cross-encoder. The right passage still ranks first, but the edit drops deduplication and the same passage appears twice. The table follows this edit through the paper’s worked example.
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#film"><b>Watch the 75-second film</b></a> &nbsp; · &nbsp; <a href="https://xinjian-yi.github.io/SRT/">Project page</a>
+</p>
 
-| Check | What the skill must preserve | Proposed edit | After repair |
-| :--- | :--- | :---: | :---: |
-| **Outcome** | The verified answer ranks first | Pass | Pass |
-| **Trace** | Deduplication runs before ranking | Fail | Pass |
-| **Negative** | No duplicate appears in the top three | Fail | Pass |
 
-The proposer restores deduplication and keeps the new reranker. SRT replays the same cached tests and commits the repaired skill when all checks pass. An edit with too many critical failures, or one that exhausts its repair budget, leaves the earlier version in place. The policy weights stay fixed. [Explore the example](https://xinjian-yi.github.io/SRT/#method) · [Full method figure](media/figure-2.png)
+Each editable agent skill carries a versioned suite of regression tests built from its past successes and failures. SRT replays cached inputs before admitting an update. An unchanged top answer can pass an outcome test while a missing tool call fails a trace test.
 
-The 75-second film follows the same example with Mandarin narration and English captions. [Download MP4](https://github.com/xinjian-Yi/SRT/raw/refs/heads/main/media/srt-film.mp4)
+Across three benchmarks and four evolution operators, SRT improves retained-task accuracy by **8.3–11.4 percentage points**, with a **0.8–1.5-point** decrease in new-task accuracy against the unwrapped operators.
 
-## Retention and adaptation
+<details>
+<summary>Evaluation details</summary>
 
-Across three benchmarks and four evolution operators, retained-task accuracy rises by **8.3–11.4 percentage points** and new-task accuracy falls by **0.8–1.5 points**, compared with the same operators without SRT. The panels below are from Figure 1. [All twelve comparisons in Table 1](https://arxiv.org/pdf/2611.36802#page=7)
+| Benchmark | Vanilla retention | With SRT |
+| --- | ---: | ---: |
+| Lifelong AgentBench | 49.2% | 59.9% |
+| SealQA | 23.3% | 33.5% |
+| OfficeQA Pro | 55.4% | 63.9% |
 
-<picture>
-  <source media="(max-width: 640px)" srcset="media/results-narrow.png">
-  <img src="media/results.png" width="100%" alt="Mean retained accuracy increases from 49.2% to 59.9% on Lifelong, 23.3% to 33.5% on SealQA and 55.4% to 63.9% on OfficeQA Pro. On Lifelong with SkillRL, final adaptation accuracy is 60.9% with SRT versus 62.4% for vanilla.">
-</picture>
+Figure 1 reports means over four operators. [Explore all twelve settings](https://xinjian-yi.github.io/SRT/#interactive) · [Table 1 in the paper](https://arxiv.org/pdf/2611.36802#page=7)
 
-## Run the offline tests
+</details>
+
+<h2 align="center">Overview</h2>
+
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/media/figure-2.png"><img src="media/figure-2.png" alt="Figure 2. Contract synthesis, persistent tests, the admission loop and a worked reranking example." width="100%"></a>
+</p>
+
+The synthesizer turns past runs into outcome, trace and negative checks. The executor runs each candidate against the frozen suite. The controller commits an all-pass edit, rejects a severe regression, or requests a repair and replays the same tests.
+
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#walkthrough">Follow one reranker update through repair</a>
+</p>
+
+
+<h2 align="center">Comparison to vanilla evolution</h2>
+
+<p align="center">
+  <strong>Lifelong AgentBench</strong>
+</p>
+
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#results"><img src="media/comparisons/lifelong-vanilla.png" width="45%" alt="Vanilla: Lifelong AgentBench retained accuracy by operator"></a> <a href="https://xinjian-yi.github.io/SRT/#results"><img src="media/comparisons/lifelong-srt.png" width="45%" alt="With SRT: Lifelong AgentBench retained accuracy by operator"></a><br>Vanilla operator &nbsp; | &nbsp; With SRT
+</p>
+
+<p align="center">
+  <strong>SealQA</strong>
+</p>
+
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#results"><img src="media/comparisons/sealqa-vanilla.png" width="45%" alt="Vanilla: SealQA retained accuracy by operator"></a> <a href="https://xinjian-yi.github.io/SRT/#results"><img src="media/comparisons/sealqa-srt.png" width="45%" alt="With SRT: SealQA retained accuracy by operator"></a><br>Vanilla operator &nbsp; | &nbsp; With SRT
+</p>
+
+<p align="center">
+  <strong>OfficeQA Pro</strong>
+</p>
+
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#results"><img src="media/comparisons/officeqa-vanilla.png" width="45%" alt="Vanilla: OfficeQA Pro retained accuracy by operator"></a> <a href="https://xinjian-yi.github.io/SRT/#results"><img src="media/comparisons/officeqa-srt.png" width="45%" alt="With SRT: OfficeQA Pro retained accuracy by operator"></a><br>Vanilla operator &nbsp; | &nbsp; With SRT
+</p>
+
+
+<h2 align="center">Comparison to other safeguards</h2>
+
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#baselines"><img src="media/comparisons/figure-3.png" width="62%" alt="Figure 3. Erosion and adaptation on Lifelong AgentBench with SkillRL, compared with Vanilla, Replay and two CPE settings."></a>
+</p>
+
+<p align="center">
+  <a href="https://xinjian-yi.github.io/SRT/#interactive">Explore all twelve benchmark–operator settings</a>
+</p>
+
+
+<details>
+<summary>Run the offline tests</summary>
 
 Run these commands from the repository root with Python 3.10 or later.
 
@@ -56,7 +105,11 @@ python -m pytest -q
 
 The tests use synthetic fixtures and run without API keys or benchmark downloads. For the paper experiments, see the [implementation guide](SRT/README.md) and [benchmark setup](SRT_benchmarks/README.md).
 
-## Citation
+</details>
+
+<a id="citation"></a>
+
+## BibTeX
 
 ```bibtex
 @misc{yi2026srt,
