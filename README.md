@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.36802"><img src="media/link-arxiv.png" height="35" alt="arXiv"></a> &nbsp; <a href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/link-github.png" height="35" alt="GitHub implementation"></a> &nbsp; <a href="https://xinjian-yi.github.io/SRT/#walkthrough"><img src="media/link-demo.png" height="35" alt="Open the 3D demo"></a>
+  <a href="https://arxiv.org/abs/2611.36802"><img src="media/link-arxiv.png" height="35" alt="arXiv"></a> &nbsp; <a href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/link-github.png" height="35" alt="GitHub implementation"></a> &nbsp; <a href="https://xinjian-yi.github.io/SRT/method-figure.html"><img src="media/link-demo.png" height="35" alt="Open the interactive SRT method figure"></a>
 </p>
 
 <p align="center">
@@ -38,6 +38,12 @@ Across three benchmarks and four evolution operators, SRT improves retained-task
 Figure 1 reports means over four operators. [Explore all twelve settings](https://xinjian-yi.github.io/SRT/#interactive) · [Table 1 in the paper](https://arxiv.org/pdf/2611.36802#page=7)
 
 </details>
+
+<h2 align="center">How SRT catches a hidden regression</h2>
+
+<p align="center"><a href="https://xinjian-yi.github.io/SRT/method-figure.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/method/admission-still.webp"><img src="media/method/admission.webp" width="880" alt="A frozen suite checks two reranker revisions. The first keeps the top answer but skips deduplication. The repaired trace passes all three predicates."></picture></a></p>
+
+The proposed reranker keeps the right answer first but returns passage B twice. SRT checks the execution trace as well as the outputs. The same three predicates run again after the proposer restores deduplication. [Replay the update or select a predicate to compare both revisions](https://xinjian-yi.github.io/SRT/method-figure.html).
 
 <h2 align="center">Overview</h2>
 
@@ -102,6 +108,10 @@ The synthesizer turns past runs into outcome, trace and negative checks. The exe
 
 <p align="center"><a href="https://xinjian-yi.github.io/SRT/#study-paraphrases"><img width="92%" src="media/studies/reliability-generalization.png" alt="The paper’s hidden-input and independent mutation audits, shown in Figure 8."></a></p>
 
+[**Explore 25 policy–synthesizer pairs.**](https://xinjian-yi.github.io/SRT/#model-pairings) With a GPT-5.1 policy, CPI was 115.2 using the same family for synthesis and 119.9 using Claude Opus 4.7. All five policies scored lowest with a same-family synthesizer in this experiment.
+
+[**Replay of 204 merged pull requests.**](https://xinjian-yi.github.io/SRT/#repository-replay) Of the 23 changes later patched or reverted for an old behavior, 12 had received a direct commit verdict, four a repair verdict and seven a rollback verdict in the retrospective replay.
+
 **Where the contract breaks.** A date-format change can trigger a false rollback. An edit that handles only one customer can pass if all cached tests miss other customers. Two edits can also interact through a shared memory key that neither skill checks. [Read the cases](https://xinjian-yi.github.io/SRT/#failure-cases)
 
 <a id="citation"></a>
@@ -109,13 +119,10 @@ The synthesizer turns past runs into outcome, trace and negative checks. The exe
 ## BibTeX
 
 ```bibtex
-@misc{yi2026srt,
-  title         = {Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents},
-  author        = {Yi, Xinjian and Qian, Rui and Mao, Xutao and Zhou, Yingbo and Yang, Boxue and Liu, Junming and Cai, Jiulin and Chen, Zhisheng and Sun, Jingyu and Li, Yu and Wu, Yuhe},
-  year          = {2026},
-  eprint        = {2611.36802},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2611.36802}
+@inproceedings{yi2026srt,
+  title = {{Self-Regression-Test}: Persistent Behavioral Contracts for Skill-Evolving Agents},
+  author = {Yi, Xinjian and Qian, Rui and Mao, Xutao and Zhou, Yingbo and Yang, Boxue and Liu, Junming and Cai, Jiulin and Chen, Zhisheng and Sun, Jingyu and Li, Yu and Wu, Yuhe},
+  booktitle = {Preprint},
+  year = {2026}
 }
 ```
