@@ -1,7 +1,0 @@
-runs/
-__pycache__/
-*.egg-info/
-.venv/
-.pytest_cache/
-.DS_Store
-*.tmp

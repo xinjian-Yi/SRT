@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents</title>
+  <meta name="description" content="How can an agent rewrite a skill without losing a behavior that other tasks rely on? Explore Self-Regression-Test through a 75-second film, a worked example and the paper’s results.">
+  <meta property="og:title" content="Self-Regression-Test">
+  <meta property="og:description" content="Persistent Behavioral Contracts for Skill-Evolving Agents">
+  <meta property="og:image" content="https://xinjian-yi.github.io/SRT/media/cover.png">
+  <link rel="icon" type="image/png" href="media/srt-mark.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to paper</a>
+  <header class="mast" id="top">
+    <nav class="wrap mast-inner" aria-label="Page navigation">
+      <a class="wordmark" href="#top" aria-label="Self-Regression-Test, top of page"><img src="media/srt-mark.png" width="27" height="38" alt="">SRT</a>
+      <div class="navlinks"><a href="#film">Film</a><a href="#method">Method</a><a href="#results">Results</a><a href="https://github.com/xinjian-Yi/SRT">GitHub</a></div>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1 id="title" aria-label="Self-Regression-Test"><span class="title-word"><b>S</b>elf-<b>R</b>egression-<b>T</b>est</span></h1><p class="subtitle">Persistent Behavioral Contracts for Skill-Evolving Agents</p>
+          <p>A correct answer can hide a regression in a rewritten skill.</p>
+          <div class="actions"><a class="button primary" href="https://arxiv.org/abs/2611.36802">Read the paper</a><a class="button quiet" href="#film"><span aria-hidden="true" class="play-symbol"></span>Watch the film</a></div>
+        </div>
+        <figure class="hero-art">
+          <figcaption>Admission loop</figcaption>
+          <img src="media/admission-loop.png" width="1148" height="534" fetchpriority="high" alt="The proposer edits a skill. The executor replays its tests. The controller uses the verdicts to commit, reject or send targeted repair feedback to the proposer.">
+        </figure>
+      </div>
+    </section>
+    <div class="wrap byline">
+      <p><span>Xinjian Yi</span>, <span>Rui Qian<sup>*</sup></span>, <span>Xutao Mao</span>, <span>Yingbo Zhou</span>, <span>Boxue Yang</span>, <span>Junming Liu</span>, <span>Jiulin Cai</span>, <span>Zhisheng Chen</span>, <span>Jingyu Sun</span>, <span>Yu Li</span>, <span>Yuhe Wu</span></p>
+      <div><span>* Corresponding author</span><a href="https://arxiv.org/abs/2611.36802">arXiv:2611.36802</a></div>
+    </div>
+    <section class="wrap section film-layout" id="film" aria-labelledby="film-title">
+      <div class="lead">
+        <h2 id="film-title">Can we ship this edit?</h2>
+        <p>The top-ranked passage is correct. The third passage repeats the second. Follow the reranker through a failed check, a repair and a second replay.</p>
+        <p class="film-meta"><strong>1 min 15 sec</strong><span>Mandarin narration</span><span>English captions</span></p>
+        <a class="text-link" href="media/srt-film.mp4" download>Download the film</a>
+      </div>
+      <figure class="player">
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="media/film-poster.jpg" aria-label="Self-Regression-Test paper overview, narrated in Mandarin with English captions">
+          <source src="media/srt-film.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="media/srt-film.en.vtt">
+          <a href="media/srt-film.mp4">Open the MP4</a>
+        </video>
+      </figure>
+    </section>
+    <section class="method-band" id="method" aria-labelledby="method-title">
+      <div class="wrap section method-layout">
+        <div class="lead">
+          <h2 id="method-title">One edit, three checks</h2>
+          <p>SRT turns a skill’s past successes and failures into a versioned test suite that follows it across edits. In Figure 2, a cross-encoder replaces BM25 and quietly skips deduplication.</p>
+          <p>SRT runs the repaired candidate against the same suite. It commits when all checks pass. Too many critical failures or an exhausted repair budget keep the previous skill in place.</p>
+          <a class="text-link" href="media/figure-2.png">Open the original method figure</a>
+        </div>
+        <fieldset class="example">
+          <legend>Reranking example from Figure 2</legend>
+          <input class="switch-input" type="radio" name="edit" id="proposal" checked><label for="proposal">Proposed edit</label>
+          <input class="switch-input" type="radio" name="edit" id="repaired"><label for="repaired">After repair</label>
+          <div class="states">
+            <div class="state proposed">
+              <p class="trace"><code>retrieve → cross-encode</code></p>
+              <table><caption>Checks on the proposed edit</caption><tbody>
+                <tr><th scope="row">Outcome</th><td>Correct top answer</td><td class="pass">✓ Pass</td></tr>
+                <tr><th scope="row">Trace</th><td>Deduplicate before ranking</td><td class="fail">× Fail</td></tr>
+                <tr><th scope="row">Negative</th><td>No duplicates in the top three</td><td class="fail">× Fail</td></tr>
+              </tbody></table>
+              <p class="verdict"><strong>Repair.</strong> Restore the missing deduplication step.</p>
+            </div>
+            <div class="state repaired">
+              <p class="trace"><code>retrieve → deduplicate → cross-encode</code></p>
+              <table><caption>Checks after repair</caption><tbody>
+                <tr><th scope="row">Outcome</th><td>Correct top answer</td><td class="pass">✓ Pass</td></tr>
+                <tr><th scope="row">Trace</th><td>Deduplicate before ranking</td><td class="pass">✓ Pass</td></tr>
+                <tr><th scope="row">Negative</th><td>No duplicates in the top three</td><td class="pass">✓ Pass</td></tr>
+              </tbody></table>
+              <p class="verdict"><strong>Commit.</strong> The skill keeps the new reranker and restores deduplication.</p>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="wrap section" id="results" aria-labelledby="results-title">
+      <div class="results-title"><h2 id="results-title">What survives an update?</h2><a class="text-link" href="https://arxiv.org/pdf/2611.36802#page=7">Table 1 in the paper</a></div>
+      <p class="summary">Across three benchmarks and four evolution operators, SRT raises retained-task accuracy by <strong>8.3 to 11.4 percentage points</strong>. New-task accuracy falls by <strong>0.8 to 1.5 points</strong> against the same operators without SRT.</p>
+      <div class="plots">
+        <figure><img src="media/retention.png" width="1240" height="779" loading="lazy" alt="Mean retained accuracy rises from 49.2% to 59.9% on Lifelong, 23.3% to 33.5% on SealQA and 55.4% to 63.9% on OfficeQA Pro."><figcaption><strong>Retention.</strong> Old-task accuracy averaged over four operators on each benchmark.</figcaption></figure>
+        <figure><img src="media/adaptation.png" width="1241" height="828" loading="lazy" alt="Over 1,000 rounds with Lifelong AgentBench and SkillRL, final adaptation accuracy is 60.9% for SRT and 62.4% for vanilla."><figcaption><strong>Adaptation.</strong> New-task accuracy over 1,000 rounds on Lifelong AgentBench with SkillRL.</figcaption></figure>
+      </div>
+      <p class="scope">The guarantee applies to behaviors covered by deterministic checks. Uncovered behaviors can regress, and semantic judges can make errors.</p>
+    </section>
+    <section id="citation" class="cite-band" aria-labelledby="cite-title">
+      <div class="wrap section cite-layout">
+        <div><h2 id="cite-title">Code and citation</h2><a class="text-link" href="https://github.com/xinjian-Yi/SRT/tree/main/SRT">Implementation and setup</a><br><a class="text-link" href="https://github.com/xinjian-Yi/SRT/tree/main/SRT_benchmarks">Benchmark data</a></div>
+        <div class="citation"><div class="cite-tools"><span>BibTeX</span><button type="button" id="copy" hidden>Copy citation</button><span class="sr" id="copy-status" role="status"></span></div><pre><code id="bib">@misc{yi2026srt,
+  title = {Self-Regression-Test: Persistent Behavioral
+           Contracts for Skill-Evolving Agents},
+  author = {Yi, Xinjian and Qian, Rui and Mao, Xutao and
+            Zhou, Yingbo and Yang, Boxue and Liu, Junming and
+            Cai, Jiulin and Chen, Zhisheng and Sun, Jingyu and
+            Li, Yu and Wu, Yuhe},
+  year = {2026},
+  eprint = {2611.36802},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2611.36802}
+}</code></pre></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="#top">Back to top</a><a href="https://github.com/xinjian-Yi/SRT">GitHub repository</a></footer>
+  <script>
+    const button = document.getElementById('copy');
+    if (navigator.clipboard && window.isSecureContext) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const status = document.getElementById('copy-status');
+        button.disabled = true;
+        try {
+          await navigator.clipboard.writeText(document.getElementById('bib').textContent);
+          status.textContent = 'Citation copied.';
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = 'Copy citation'; }, 1800);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById('bib'));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = 'Citation selected. Use your copy shortcut.';
+          button.textContent = 'Citation selected';
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

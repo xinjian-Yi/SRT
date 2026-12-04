@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.650 --> 00:00:04.450
+The top answer is still right. Can we ship the update?
+
+2
+00:00:04.650 --> 00:00:08.000
+Look at the results. The third passage repeats the second.
+
+3
+00:00:08.250 --> 00:00:12.650
+In the paper’s example, an agent swaps in a new reranker.
+
+4
+00:00:12.850 --> 00:00:16.950
+It skips an old step: removing duplicate passages first.
+
+5
+00:00:17.250 --> 00:00:21.650
+How can the next update remember that step?
+
+6
+00:00:21.850 --> 00:00:26.950
+SRT turns past successes and failures into tests that stay with the skill.
+
+7
+00:00:27.250 --> 00:00:31.350
+Replay an old input. First check: the top answer is correct.
+
+8
+00:00:31.550 --> 00:00:35.550
+Second: were duplicates removed before ranking? No.
+
+9
+00:00:35.750 --> 00:00:38.950
+Third: the top three still contain a duplicate.
+
+10
+00:00:39.200 --> 00:00:44.150
+The agent can fix this. It restores deduplication and keeps the new reranker.
+
+11
+00:00:44.350 --> 00:00:47.300
+Run the same tests again. Commit if they all pass.
+
+12
+00:00:47.300 --> 00:00:50.900
+Too many critical failures or no repairs left? Keep the old version.
+
+13
+00:00:51.200 --> 00:00:55.500
+The study compares four update methods across three benchmarks.
+
+14
+00:00:55.700 --> 00:01:00.400
+With SRT, accuracy on old tasks rose by 8.3 to 11.4 percentage points.
+
+15
+00:01:00.600 --> 00:01:04.600
+Accuracy on new tasks fell by 0.8 to 1.5 percentage points.
+
+16
+00:01:04.850 --> 00:01:09.350
+What a test suite can protect depends on which behaviors it checks.
+
+17
+00:01:09.550 --> 00:01:14.500
+Back to our example: the top answer matters, and so does removing duplicates.
