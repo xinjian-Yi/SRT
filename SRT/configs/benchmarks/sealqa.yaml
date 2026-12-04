@@ -1,0 +1,16 @@
+# SealQA: seal-0 / seal-hard / longseal, exact-match verifier.
+name: sealqa
+data_root: ../SRT_benchmarks/SealQA
+subsets: [seal-0, seal-hard, longseal]
+rounds: 600
+initial_skills: 34
+
+split:
+  old_frac: 0.55
+  heldout_frac: 0.20
+  new_frac: 0.25
+  validation_frac: 0.0
+  old: null
+  heldout: null
+  new: null
+  validation: null
