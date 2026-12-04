@@ -38,7 +38,9 @@
   <link rel="icon" href="media/srt-mark.png">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="publication.css">
+  <link rel="stylesheet" href="research.css">
   <script src="publication.js" defer></script>
+  <script src="research.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to paper</a>
@@ -71,8 +73,8 @@
     <p class="paper-note"><sup>*</sup> Corresponding author</p>
     <nav class="paper-resources" aria-label="Paper resources">
           <a class="paper-resource" href="https://arxiv.org/abs/2611.36802"><img src="media/arxiv-icon.png" alt="" width="16" height="16">arXiv</a>
-          <a class="paper-resource" href="https://github.com/xinjian-Yi/SRT"><img src="media/github-icon.png" alt="" width="16" height="16">GitHub</a>
-          <a class="paper-resource" href="#interactive"><img src="media/demo-icon.png" alt="" width="16" height="16">Demo</a>
+          <a class="paper-resource" href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/github-icon.png" alt="" width="16" height="16">GitHub</a>
+          <a class="paper-resource demo-resource" href="#walkthrough" title="Explore the 3D reranker demo"><img src="media/demo-icon.png" alt="" width="16" height="16">Demo</a>
     </nav>
   </header>
   <main id="content">
@@ -91,13 +93,32 @@
         </video>
       </figure>
     </section>
-    <p class="publication paper-width film-caption">Across 12 benchmark–operator settings, SRT raises retained accuracy by <strong>8.3–11.4 points</strong> at a <strong>0.8–1.5-point</strong> cost in adaptation accuracy.</p>
-    <section class="publication paper-width abstract-section" id="abstract" aria-label="Abstract">
-      <div class="paper-prose">
-        <p>Agents that rewrite reusable skills can improve on new tasks while losing a behavior that earlier tasks depend on. A passage-ranking skill, for example, can keep the right answer in first place even after it drops a deduplication step. The regression becomes visible when the top three results contain the same passage twice.</p>
-        <p>Self-Regression-Test (SRT) gives each skill a versioned suite built from past successes and failures. Outcome tests check the answer, trace tests check required actions, and negative tests look for a known failure. SRT replays cached inputs for every candidate edit. Failed checks give the proposer a specific behavior to repair, and the repaired candidate faces the same suite. The policy weights and the upstream evolution operator stay fixed.</p>
-        <p>We evaluate four evolution operators on Lifelong AgentBench, SealQA and OfficeQA Pro. At a matched verifier budget, persistent tests reduce erosion by 1.6 percentage points relative to regenerating tests with the same repair loop on Lifelong AgentBench with SkillRL. A separate audit of 600 updates reports F1 of 0.90. A passing suite certifies behaviors covered by deterministic checks. Uncovered behaviors can regress, and semantic judges can make errors.</p>
+    <nav class="publication paper-width page-index" aria-label="Explore the paper">
+      <a href="#method">Method</a><a href="#walkthrough">3D walkthrough</a><a href="#interactive">12 results</a><a href="#evidence">Four studies</a><a href="#failure-cases">Failure cases</a>
+    </nav>
+    <section class="publication paper-width paper-findings" aria-label="Main results across three benchmarks and four operators">
+      <div class="finding-story">
+        <div><h2>What survives a skill edit?</h2>
+          <p class="findings-deck">SRT replays the same saved tests before and after repair. The edited reranker still ranks the right answer first. Skipping deduplication fails the trace check. Returning a repeated passage fails the negative check.</p>
+          <a class="story-link" href="#walkthrough">Inspect this edit in 3D</a>
+        </div>
+        <img src="media/studies/duplicate-passages.webp" width="720" height="480" loading="lazy" alt="The paper’s purple robot compares two identical passage slips.">
       </div>
+      <dl class="finding-values">
+        <div><dt>Retained accuracy</dt><dd>+8.3–11.4 <small>pp</small></dd></div>
+        <div><dt>New-task accuracy cost</dt><dd>0.8–1.5 <small>pp</small></dd></div>
+        <div><dt>Default time overhead</dt><dd>≈14<small>%</small></dd></div>
+      </dl>
+      <p class="finding-source">Accuracy changes compare SRT with the same unwrapped operator in 12 settings. <a href="#interactive">Explore Table 1</a></p>
+    </section>
+    <section class="publication paper-width abstract-section" id="abstract" aria-label="Abstract">
+      <details class="abstract-reading">
+        <summary>How the tests work</summary>
+        <div class="paper-prose">
+          <p>Each editable skill carries a versioned suite built from past successes and failures. Outcome tests check the answer, trace tests check required actions, and negative tests look for a known failure. SRT runs the three types on cached inputs before deciding whether to admit an edit.</p>
+          <p>A failed predicate gives the proposer a specific behavior to repair. The repaired skill faces the same tests. The upstream operator and policy weights stay fixed. Between updates, periodic refresh lets the suite reflect changes in how the skill is used.</p>
+        </div>
+      </details>
       <details class="evaluation" id="evaluation-details">
         <summary>Evaluation details</summary>
         <p>Table 1 reports three-seed means. Each cell shows the vanilla operator followed by the same operator with SRT. Higher accuracy and CPI are better. Lower erosion is better.</p>
@@ -121,15 +142,28 @@
       </details>
     </section>
     <section class="publication paper-width paper-section" id="method" aria-labelledby="overview">
-      <h2 id="overview">Overview</h2>
+      <h2 id="overview">Method overview</h2>
       <figure class="framework"><a class="zoom" data-heading="Method overview" href="media/figure-2.png"><img src="media/figure-2.png" width="2250" height="1120" loading="lazy" alt="Figure 2. Past skill trajectories become persistent tests. An executor checks an edit and a controller commits, rejects or requests repair."></a></figure>
       <p class="framework-copy">A <strong>synthesizer</strong> turns past runs into tests. The <strong>executor</strong> checks the candidate against the frozen suite. The <strong>controller</strong> commits an all-pass candidate, rejects an edit that exceeds the critical-failure threshold, or returns the failed checks for bounded repair.</p>
       <section id="walkthrough" class="walkthrough" aria-labelledby="walk-title">
-        <h3 id="walk-title">Follow one reranker update through repair</h3>
+        <div class="lab-heading"><h3 id="walk-title">Inside a skill edit</h3><p>Follow the reranker in Figure 2. Switch skill versions to see which layers of its contract still hold.</p></div>
         <fieldset class="edit-demo">
           <legend class="sr">Compare stages of the illustrative edit in Figure 2</legend>
           <input class="stage-radio" type="radio" name="edit-stage" id="accepted"><input class="stage-radio" type="radio" name="edit-stage" id="proposal" checked><input class="stage-radio" type="radio" name="edit-stage" id="repaired">
+          <div class="stage-controls"><label for="accepted">Accepted skill</label><label for="proposal">Proposed edit</label><label for="repaired">After repair</label></div>
           <div class="edit-panels">
+          <div class="stack-scene">
+            <div class="stage-graphic" aria-hidden="true">
+              <div class="stack-camera"><div class="stack-world">
+                <div class="stack-floor"></div>
+                  <div class="plane negative-plane"><div class="plane-signal signal-negative"><i></i><i></i><i></i></div><span class="plane-mark"><span class="pass-mark">✓</span><span class="fail-mark">×</span></span><span class="plane-name">Negative</span></div>
+                  <div class="plane trace-plane"><div class="plane-signal signal-trace"><i></i><i></i><i></i></div><span class="plane-mark"><span class="pass-mark">✓</span><span class="fail-mark">×</span></span><span class="plane-name">Trace</span></div>
+                  <div class="plane outcome-plane"><div class="plane-signal signal-outcome"><i></i><i></i><i></i></div><span class="plane-mark"><span class="pass-mark">✓</span><span class="fail-mark">×</span></span><span class="plane-name">Outcome</span></div>
+              </div></div>
+            </div>
+            <div class="scene-controls"><span>Predicate layers</span><button type="button" id="layer-toggle" hidden>Stack layers</button></div>
+          </div>
+
           <div class="edit-state accepted">
             <div class="example-head"><img src="media/executor.webp" alt="" width="76" height="80"><div><h4>Accepted skill</h4><code>retrieve → deduplicate → BM25</code></div></div>
             <table class="check-table"><caption>Frozen test suite for the accepted skill</caption><tbody><tr><th scope="row">Outcome</th><td>Correct answer ranks first</td><td class="pass">✓ Pass</td></tr><tr><th scope="row">Trace</th><td>Deduplicate before ranking</td><td class="pass">✓ Pass</td></tr><tr><th scope="row">Negative</th><td>No duplicate in the top three</td><td class="pass">✓ Pass</td></tr></tbody></table>
@@ -142,33 +176,44 @@
           </div>
           <div class="edit-state repaired">
             <div class="example-head"><img src="media/controller.webp" alt="" width="76" height="80"><div><h4>After repair</h4><code>retrieve → deduplicate → cross-encode</code></div></div>
-            <table class="check-table"><caption>Frozen test suite for the after repair</caption><tbody><tr><th scope="row">Outcome</th><td>Correct answer ranks first</td><td class="pass">✓ Pass</td></tr><tr><th scope="row">Trace</th><td>Deduplicate before ranking</td><td class="pass">✓ Pass</td></tr><tr><th scope="row">Negative</th><td>No duplicate in the top three</td><td class="pass">✓ Pass</td></tr></tbody></table>
+            <table class="check-table"><caption>Frozen test suite after repair</caption><tbody><tr><th scope="row">Outcome</th><td>Correct answer ranks first</td><td class="pass">✓ Pass</td></tr><tr><th scope="row">Trace</th><td>Deduplicate before ranking</td><td class="pass">✓ Pass</td></tr><tr><th scope="row">Negative</th><td>No duplicate in the top three</td><td class="pass">✓ Pass</td></tr></tbody></table>
             <p>The proposer restores deduplication. The same tests now pass, and the controller commits the new version.</p>
           </div>
           </div>
-          <div class="stage-controls"><label for="accepted">Accepted skill</label><label for="proposal">Proposed edit</label><label for="repaired">After repair</label></div>
         </fieldset>
       </section>
     </section>
     <section class="publication paper-width paper-section" id="results" aria-labelledby="paired-title">
       <h2 id="paired-title">Comparison to vanilla evolution</h2>
-      <article class="comparison-case"><h3>Lifelong AgentBench</h3>
-        <p class="case-note">Held-out old-task accuracy across four evolution operators</p>
-        <div class="paired gallery">
+      <article class="comparison-case"><div class="case-summary"><h3>Lifelong AgentBench</h3>
+        <p class="case-note">Retention improves by 10.1–11.4 points across the four operators.</p></div>
+        <div class="retention-mobile" data-benchmark="Lifelong AgentBench" hidden>
+          <table aria-label="Retained accuracy by operator on Lifelong AgentBench"><thead><tr><th scope="col">Operator</th><th scope="col">Vanilla (%)</th><th scope="col">SRT (%)</th></tr></thead><tbody></tbody></table>
+          <button type="button" aria-expanded="false" aria-controls="plots-lifelong">View plots</button>
+        </div>
+        <div class="paired gallery" id="plots-lifelong">
           <figure><a class="zoom" href="media/comparisons/lifelong-vanilla.png" data-heading="Lifelong AgentBench / Vanilla operator"><img src="media/comparisons/lifelong-vanilla.png" alt="Vanilla operator retained accuracy on Lifelong AgentBench: EvoSkill 48.2%, SkillRL 47.6%, SkillOS 51.3%, ALITA-G 49.8%." loading="lazy" width="648" height="421"></a><figcaption>Vanilla operator</figcaption></figure>
           <figure><a class="zoom" href="media/comparisons/lifelong-srt.png" data-heading="Lifelong AgentBench / With SRT"><img src="media/comparisons/lifelong-srt.png" alt="With SRT retained accuracy on Lifelong AgentBench: EvoSkill 59.1%, SkillRL 59.0%, SkillOS 61.4%, ALITA-G 60.2%." loading="lazy" width="648" height="421"></a><figcaption>With SRT</figcaption></figure>
         </div>
       </article>
-      <article class="comparison-case"><h3>SealQA</h3>
-        <p class="case-note">Held-out old-task accuracy across four evolution operators</p>
-        <div class="paired gallery">
+      <article class="comparison-case"><div class="case-summary"><h3>SealQA</h3>
+        <p class="case-note">Retention improves by 10.1–10.4 points across the four operators.</p></div>
+        <div class="retention-mobile" data-benchmark="SealQA" hidden>
+          <table aria-label="Retained accuracy by operator on SealQA"><thead><tr><th scope="col">Operator</th><th scope="col">Vanilla (%)</th><th scope="col">SRT (%)</th></tr></thead><tbody></tbody></table>
+          <button type="button" aria-expanded="false" aria-controls="plots-sealqa">View plots</button>
+        </div>
+        <div class="paired gallery" id="plots-sealqa">
           <figure><a class="zoom" href="media/comparisons/sealqa-vanilla.png" data-heading="SealQA / Vanilla operator"><img src="media/comparisons/sealqa-vanilla.png" alt="Vanilla operator retained accuracy on SealQA: EvoSkill 22.4%, SkillRL 23.1%, SkillOS 24.0%, ALITA-G 23.6%." loading="lazy" width="648" height="421"></a><figcaption>Vanilla operator</figcaption></figure>
           <figure><a class="zoom" href="media/comparisons/sealqa-srt.png" data-heading="SealQA / With SRT"><img src="media/comparisons/sealqa-srt.png" alt="With SRT retained accuracy on SealQA: EvoSkill 32.8%, SkillRL 33.5%, SkillOS 34.2%, ALITA-G 33.7%." loading="lazy" width="648" height="421"></a><figcaption>With SRT</figcaption></figure>
         </div>
       </article>
-      <article class="comparison-case"><h3>OfficeQA Pro</h3>
-        <p class="case-note">Held-out old-task accuracy across four evolution operators</p>
-        <div class="paired gallery">
+      <article class="comparison-case"><div class="case-summary"><h3>OfficeQA Pro</h3>
+        <p class="case-note">Retention improves by 8.3–8.7 points across the four operators.</p></div>
+        <div class="retention-mobile" data-benchmark="OfficeQA Pro" hidden>
+          <table aria-label="Retained accuracy by operator on OfficeQA Pro"><thead><tr><th scope="col">Operator</th><th scope="col">Vanilla (%)</th><th scope="col">SRT (%)</th></tr></thead><tbody></tbody></table>
+          <button type="button" aria-expanded="false" aria-controls="plots-officeqa">View plots</button>
+        </div>
+        <div class="paired gallery" id="plots-officeqa">
           <figure><a class="zoom" href="media/comparisons/officeqa-vanilla.png" data-heading="OfficeQA Pro / Vanilla operator"><img src="media/comparisons/officeqa-vanilla.png" alt="Vanilla operator retained accuracy on OfficeQA Pro: EvoSkill 55.1%, SkillRL 54.4%, SkillOS 56.2%, ALITA-G 55.7%." loading="lazy" width="648" height="421"></a><figcaption>Vanilla operator</figcaption></figure>
           <figure><a class="zoom" href="media/comparisons/officeqa-srt.png" data-heading="OfficeQA Pro / With SRT"><img src="media/comparisons/officeqa-srt.png" alt="With SRT retained accuracy on OfficeQA Pro: EvoSkill 63.7%, SkillRL 63.1%, SkillOS 64.5%, ALITA-G 64.1%." loading="lazy" width="648" height="421"></a><figcaption>With SRT</figcaption></figure>
         </div>
@@ -204,6 +249,52 @@
       </div>
       <p class="data-source"><a href="#evaluation-details">All values from Table 1</a></p>
     </section>
+    <section id="evidence" class="publication paper-width paper-section evidence-section" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">A closer look at the evidence</h2>
+      <p class="exhibit-intro">Four studies ask what the tests preserve, how they fail, and what reviewers can learn from them.</p>
+      <div class="studies"><nav class="study-nav" aria-label="Choose a study"><a href="#study-persistence">Persistent tests</a><a href="#study-paraphrases">Paraphrases</a><a href="#study-audits">Natural edits</a><a href="#study-review">Human review</a></nav>
+        <article class="study" id="study-persistence" aria-labelledby="title-persistence">
+          <div class="study-text"><div class="study-reading"><strong>1.6<small>pp</small></strong><span>less erosion at equal verifier cost</span></div>
+            <div><h3 id="title-persistence">What does keeping the same tests buy?</h3><p>With the same proposals and repair loop, held-out erosion was 8.9 points when tests were regenerated and 7.3 with persistent tests. Both used 14.0% verifier overhead on Lifelong AgentBench with SkillRL, across five seeds.</p></div>
+          </div>
+          <figure class="study-figure"><a class="zoom" data-heading="Figure 4 · Persistent tests" href="media/studies/persistence.png"><img width="1600" height="588" loading="lazy" src="media/studies/persistence.png" alt="Three panels compare CPI with and without repair, erosion at different verification costs, and regressions among admitted repairs."></a>
+            <figcaption><a href="https://arxiv.org/pdf/2611.36802#page=9">Figure 4 in the paper&nbsp;↗</a><span>Click the plot to enlarge</span></figcaption>
+          </figure>
+        </article>
+        <article class="study" id="study-paraphrases" aria-labelledby="title-paraphrases">
+          <div class="study-text"><div class="study-reading"><strong>90.3<small>%</small></strong><span>pass rate on hidden paraphrases</span></div>
+            <div><h3 id="title-paraphrases">Does a repair survive a change in wording?</h3><p>In 300 update episodes, SRT passed 96.1% of exposed inputs and 90.3% of hidden paraphrases. Snapshot exact matching passed 97.2% and 71.0%, respectively. Three sibling paraphrases per cluster were withheld throughout synthesis, execution and repair.</p></div>
+          </div>
+          <figure class="study-figure"><a class="zoom" data-heading="Figure 8 · Paraphrases" href="media/studies/reliability-generalization.png"><img width="1600" height="614" loading="lazy" src="media/studies/reliability-generalization.png" alt="Exposed and hidden pass rates for four methods, alongside false rollbacks and missed regressions in the independent audit."></a>
+            <figcaption><a href="https://arxiv.org/pdf/2611.36802#page=23">Figure 8 in the paper&nbsp;↗</a><span>Click the plot to enlarge</span></figcaption>
+          </figure>
+        </article>
+        <article class="study" id="study-audits" aria-labelledby="title-audits">
+          <div class="study-text"><div class="study-reading"><strong>0.85<small></small></strong><span>F1 on naturally proposed edits</span></div>
+            <div><h3 id="title-audits">How well does SRT detect real regressions?</h3><p>The authors sampled 150 updates from the operators, 50 per benchmark, stratified by the controller’s decision. SRT reached F1 0.85 (95% interval 0.79–0.90). The independent audit of 600 curated updates reported F1 0.90.</p></div>
+          </div>
+          <figure class="study-figure"><a class="zoom" data-heading="Figure 9 · Natural edits" href="media/studies/natural-audit.png"><img width="1600" height="550" loading="lazy" src="media/studies/natural-audit.png" alt="Natural-edit audit F1 with confidence intervals, F1 by benchmark, and the effect of retiring incorrect predicates."></a>
+            <figcaption><a href="https://arxiv.org/pdf/2611.36802#page=26">Figure 9 in the paper&nbsp;↗</a><span>Click the plot to enlarge</span></figcaption>
+          </figure>
+        </article>
+        <article class="study" id="study-review" aria-labelledby="title-review">
+          <div class="study-text"><div class="study-reading"><strong>84.6<small>%</small></strong><span>review accuracy with the test suite</span></div>
+            <div><h3 id="title-review">Can a reviewer make better use of a code diff?</h3><p>Eighteen reviewers made 1,080 judgments against an independent execution audit. Accuracy rose from 54.8% with the diff alone to 67.1% with three raw trajectories and 84.6% with generated tests. Median review time fell from 95.2 to 61.4 seconds between the first and last conditions.</p></div>
+          </div>
+          <figure class="study-figure"><a class="zoom" data-heading="Figure 17 · Human review" href="media/studies/human-review.png"><img width="1600" height="501" loading="lazy" src="media/studies/human-review.png" alt="Decision accuracy, median review time and inter-rater agreement across the three review conditions."></a>
+            <figcaption><a href="https://arxiv.org/pdf/2611.36802#page=31">Figure 17 in the paper&nbsp;↗</a><span>Click the plot to enlarge</span></figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+    <section id="failure-cases" class="publication paper-width paper-section limits-section" aria-labelledby="limits-title">
+      <div class="limits-heading"><h2 id="limits-title">Where the contract breaks</h2><p>Three examples from the paper show what a passing or failing verdict can miss.</p><a href="https://arxiv.org/pdf/2611.36802#page=34">Read the failure cases&nbsp;↗</a></div>
+      <dl class="limits-list">
+        <div><dt>A harmless date change</dt><dd>An edit switched a date from MM/DD to ISO while preserving its parsed value. A literal string check flagged the format change and blocked the valid edit.</dd></div>
+        <div><dt>A retrieval rule that got too narrow</dt><dd>The edited rule fired for just one customer. All eight cached tests missed the other customers, so the narrower rule passed.</dd></div>
+        <div><dt>Two skills changing the same key</dt><dd>Two edits together changed a shared memory key. Each skill passed its own checks because neither contract read that shared state.</dd></div>
+      </dl>
+    </section>
     <section class="publication paper-width paper-section citation-section" id="citation" aria-labelledby="cite-title">
       <div class="citation-heading"><h2 id="cite-title">BibTeX</h2><button type="button" id="copy" hidden>Copy citation</button><span class="sr" id="copy-status" role="status"></span></div>
       <pre tabindex="0" aria-label="BibTeX citation"><code id="bib">@misc{yi2026srt,
@@ -222,8 +313,8 @@
     </section>
   </main>
   <dialog class="paper-zoom publication" aria-labelledby="view-title">
-    <header><h2 id="view-title">Figure</h2><form method="dialog"><button autofocus>Close ×</button></form></header>
-    <img alt="">
+    <header><h2 id="view-title">Figure</h2><div class="viewer-actions"><button type="button" id="zoom-figure" hidden>Zoom in</button><form method="dialog"><button autofocus>Close ×</button></form></div></header>
+    <div class="figure-canvas"><img src="media/figure-2.png" loading="lazy" alt=""></div>
   </dialog>
   <footer class="publication paper-footer"><a href="https://github.com/xinjian-Yi/SRT">SRT on GitHub</a></footer>
 </body>
