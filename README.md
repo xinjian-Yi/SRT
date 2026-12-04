@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.36802"><img src="media/link-arxiv.png" height="35" alt="arXiv"></a> &nbsp; <a href="SRT/README.md"><img src="media/link-github.png" height="35" alt="GitHub implementation"></a> &nbsp; <a href="https://xinjian-yi.github.io/SRT/#interactive"><img src="media/link-demo.png" height="35" alt="Interactive demo"></a>
+  <a href="https://arxiv.org/abs/2611.36802"><img src="media/link-arxiv.png" height="35" alt="arXiv"></a> &nbsp; <a href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/link-github.png" height="35" alt="GitHub implementation"></a> &nbsp; <a href="https://xinjian-yi.github.io/SRT/#walkthrough"><img src="media/link-demo.png" height="35" alt="Open the 3D demo"></a>
 </p>
 
 <p align="center">
@@ -48,7 +48,8 @@ Figure 1 reports means over four operators. [Explore all twelve settings](https:
 The synthesizer turns past runs into outcome, trace and negative checks. The executor runs each candidate against the frozen suite. The controller commits an all-pass edit, rejects a severe regression, or requests a repair and replays the same tests.
 
 <p align="center">
-  <a href="https://xinjian-yi.github.io/SRT/#walkthrough">Follow one reranker update through repair</a>
+  <a href="https://xinjian-yi.github.io/SRT/#walkthrough"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/studies/predicate-layers-still.png"><img src="media/studies/predicate-layers.webp" alt="The three layers of a reranker’s contract. The proposed edit passes the outcome check and fails the trace and negative checks." width="870"></picture></a><br>
+  <a href="https://xinjian-yi.github.io/SRT/#walkthrough">Explore the three predicate layers in 3D</a>
 </p>
 
 
@@ -90,22 +91,18 @@ The synthesizer turns past runs into outcome, trace and negative checks. The exe
 </p>
 
 
-<details>
-<summary>Run the offline tests</summary>
+<h2 align="center">A closer look at the evidence</h2>
 
-Run these commands from the repository root with Python 3.10 or later.
+| Study | What the paper found |
+| --- | --- |
+| [Persistent tests](https://xinjian-yi.github.io/SRT/#study-persistence) | At 14.0% verifier overhead and with the same repair loop, erosion was 8.9 points with regenerated tests and 7.3 with persistent tests. |
+| [Hidden paraphrases](https://xinjian-yi.github.io/SRT/#study-paraphrases) | Across 300 episodes, SRT passed 90.3% of hidden paraphrases. Snapshot exact matching passed 71.0%. |
+| [Natural edits](https://xinjian-yi.github.io/SRT/#study-audits) | F1 was 0.85 on 150 edits sampled from the operators and 0.90 in the independent 600-update mutation audit. |
+| [Human review](https://xinjian-yi.github.io/SRT/#study-review) | In 1,080 judgments, accuracy was 54.8% with a diff, 67.1% with the diff and raw trajectories, and 84.6% with the diff and generated tests. |
 
-```sh
-cd SRT
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-python -m pytest -q
-```
+<p align="center"><a href="https://xinjian-yi.github.io/SRT/#study-paraphrases"><img width="92%" src="media/studies/reliability-generalization.png" alt="The paper’s hidden-input and independent mutation audits, shown in Figure 8."></a></p>
 
-The tests use synthetic fixtures and run without API keys or benchmark downloads. For the paper experiments, see the [implementation guide](SRT/README.md) and [benchmark setup](SRT_benchmarks/README.md).
-
-</details>
+**Where the contract breaks.** A date-format change can trigger a false rollback. An edit that handles only one customer can pass if all cached tests miss other customers. Two edits can also interact through a shared memory key that neither skill checks. [Read the cases](https://xinjian-yi.github.io/SRT/#failure-cases)
 
 <a id="citation"></a>
 
