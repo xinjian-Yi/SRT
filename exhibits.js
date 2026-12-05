@@ -1,5 +1,4 @@
-function installMethodFigure() {
-  const frame = document.querySelector('.method-frame');
+function installMethodFigure(frame) {
   let visible = false;
   function sendVisibility() {
     frame.contentWindow?.postMessage({type: 'srt-method-visibility', visible: visible && !document.hidden}, location.origin);
@@ -99,6 +98,6 @@ function installPullRequestChart() {
   });
 }
 
-installMethodFigure();
+document.querySelectorAll('.method-frame, .contract-frame').forEach(installMethodFigure);
 installPairTable();
 installPullRequestChart();

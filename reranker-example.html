@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A worked example in passage reranking</title>
+<script>const embedded=window.parent!==window;if(embedded)document.documentElement.classList.add('embedded');</script>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#272c37;--muted:#525968;--blue:#316781;--green:#2b6e56;--purple:#735b91;--amber:#8b581c;--rose:#984e49;--line:#d7dade;--cols:minmax(150px,.92fr) minmax(320px,1.93fr) minmax(137px,.82fr);--gutter:clamp(21px,3.2vw,35px);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);font-synthesis:none}
+body{margin:0}main{container-type:inline-size;max-width:1040px;margin:auto;padding:clamp(15px,4vw,50px) clamp(12px,3vw,28px)}.embedded main{padding:0;max-width:none}
+.standalone-head{margin:0 0 22px}.standalone-head a,.threshold a{color:#4c467a;text-decoration-thickness:1px;text-underline-offset:3px}.standalone-head a{font-size:14px}.standalone-head h1{font-size:clamp(27px,4vw,42px);line-height:1.12;letter-spacing:-.043em;margin:13px 0 7px;font-weight:650}.standalone-head p{font-size:16px;line-height:1.55;color:var(--muted);margin:0;max-width:76ch}.embedded .standalone-head{display:none}
+figure{margin:0;border:1px solid #d7d9df;border-radius:10px;background:white;overflow:hidden}
+.roles,.nodes{display:grid;grid-template-columns:var(--cols);column-gap:var(--gutter);padding-inline:clamp(12px,2.4vw,24px)}
+.roles{align-items:center;border-bottom:1px solid #dddfe4;background:#f7f8fa;padding-block:10px}.role{display:flex;align-items:center;gap:9px;min-width:0}.role img{width:clamp(40px,5vw,55px);height:48px;object-fit:contain;flex:none}.role strong,.role span{display:block}.role strong{font-size:clamp(16px,2vw,21px);line-height:1.15;letter-spacing:-.025em;font-weight:650}.role span{font-size:12px;color:var(--muted);line-height:1.28;margin-top:3px}.writer strong{color:var(--blue)}.runner strong{color:var(--green)}.judge strong{color:var(--purple)}
+.nodes{position:relative;isolation:isolate;align-items:stretch;row-gap:35px;padding-block:22px;grid-template-areas:"suite proposal request" "suite repaired admit"}
+#wires{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}#routes path{fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}#routes .feedback{stroke-dasharray:5 4}
+.suite{grid-area:suite;align-self:center;background:#f2f6f8;border:1px solid #c8d7df;border-left:3px solid #77a0b1;padding:13px 11px;border-radius:4px}.suite h2,.trace h2,.decision h2{font-size:17px;letter-spacing:-.022em;line-height:1.18;font-weight:650;margin:0}.origin{font-size:12px;color:#4c6674}.down-arrow{line-height:15px;color:#6f8e9b}.suite h2{color:#275971;display:flex;align-items:center;gap:5px}.suite h2 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.65}.suite i,.decision i,.trace i.var{font:italic 1.02em Georgia,serif}.suite sub,.trace sub{font-size:.68em}
+.rules{margin-top:9px}.rule{appearance:none;display:block;padding:6px 2px 6px 6px;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;border-top:1px solid #dbe3e6;color:var(--ink);font:inherit;cursor:pointer}.rule strong,.rule span{display:block}.rule strong{font-size:13px;font-weight:650}.rule span{font-size:12px;color:var(--muted);line-height:1.35;margin-top:1px}.rule:hover,.rule[aria-pressed=true]{background:#e0ecf2;border-left-color:#487a92}
+.cached{border-top:1px solid #cfdae0;padding-top:8px;margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#4d6270;font-size:12px}.input-chips,.chips{display:inline-flex;gap:3px;vertical-align:middle}.input-chips b,.chips b{font:600 12px/20px ui-monospace,SFMono-Regular,Menlo,monospace;min-width:21px;text-align:center;color:#3d5365;background:#fff;border:1px solid #b4c2cb;border-radius:3px}.input-chips b{min-width:17px;font-size:11px;line-height:17px}
+.trace{border:1px solid #ced5d8;border-radius:5px;background:#fff;position:relative;padding:12px clamp(10px,1.5vw,17px)}.trace.proposal{grid-area:proposal}.trace.repaired{grid-area:repaired}.trace-head,.results-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.trace-head .var{color:#738188;font-size:15px}.trace-head h2{color:#303a42}.opline{display:flex;align-items:center;gap:4px;margin:11px 0 10px;white-space:nowrap}.op{background:#f5f6f5;border:1px solid #ced4d4;border-radius:3px;padding:5px 6px;line-height:1.15;font-size:12px;font-weight:550;color:#3b464b}.opline i{flex:1;min-width:6px;height:1px;background:#869096;position:relative}.opline i::after{content:"";position:absolute;right:0;top:-2px;border-block:2.4px solid transparent;border-left:4px solid #869096}.op.skip{border:1px dashed #b46660;color:#884943;background:#fcf4f1}.op.keep{border-color:#81aa94;background:#eff6f0;color:#345e47}
+.results-line{justify-content:flex-start;align-items:center;font-size:12px;color:var(--muted);gap:8px}.chips .dup{border-color:#c2847d;background:#fff0eb;color:#8c3e37}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:8px;margin-top:9px;border-top:1px solid #e0e2e5}.verdict{line-height:1.25;font-family:inherit;font-size:12px;font-weight:550;color:#59616a;display:flex;align-items:center;gap:4px}.verdict b{display:inline-grid;place-items:center;font:700 11px/1 system-ui;width:17px;height:17px;border-radius:50%;background:#f1f1ef;border:1px solid #c5c8c8}.verdict[data-value=pass] b{background:#e1eee5;color:#2d6746;border-color:#92b29a}.verdict[data-value=fail] b{background:#f6e2df;color:#8a4239;border-color:#cf958c}.verdict[data-hidden] b{background:#f0f1f2;border-color:#ced2d4;color:#777}.trace[data-scanning]{box-shadow:0 0 0 1px #8da4ad}.op[data-hit]{outline:2px solid #6d94a4;outline-offset:2px}.trace[data-focus=trace] .op.skip,.trace[data-focus=trace] .op.keep,.trace[data-focus=negative] .chips,.trace[data-focus=outcome] .chips b:first-child{outline:2px solid #7392a3;outline-offset:2px}.verdict[data-focus]{color:#253e51;font-weight:700}.verdict[data-focus] b{box-shadow:0 0 0 2px #fff,0 0 0 3px #7392a3}
+.decision{align-self:center;display:flex;align-items:flex-start;gap:7px;border-top:2px solid;background:#fff;padding:10px 0 7px}.request{grid-area:request;color:var(--amber);border-color:#c99d62}.admit{grid-area:admit;color:var(--green);border-color:#8db09b}.decision p{font-size:13px;line-height:1.4;color:var(--muted);margin:5px 0 0}.branch-sign{font-size:20px;line-height:.95}.decision[data-active] .branch-sign{font-weight:750}.decision[data-active] h2{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px clamp(12px,2.4vw,24px);border-top:1px solid #dedfe2;background:#f8f9fa}.explain{min-height:48px;max-width:72ch}.explain strong,.explain span{display:block}.explain strong{font-size:14px;color:#313644;line-height:1.3}.explain span{font-size:13px;line-height:1.42;color:var(--muted);margin-top:3px}.controls{display:flex;flex-shrink:0;gap:7px;align-items:center}.controls button{line-height:1.25;font-family:inherit;font-size:12px;font-weight:550;cursor:pointer;color:#4e4a66;border:1px solid #c7c4d2;background:#fff;border-radius:4px;padding:7px 8px;min-height:34px}.controls #run{background:#48445e;color:white;border-color:#48445e;min-width:73px}.glyph{padding-right:5px}.controls button:hover{filter:brightness(.94)}button:focus-visible,a:focus-visible{outline:2px solid #356f98;outline-offset:2px}.threshold{color:#59606c;font-size:13px;line-height:1.5;margin:9px 0 0}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+[hidden]{display:none!important}
+@container(max-width:730px){.roles{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:9px 10px}.role{gap:4px}.role img{width:32px;height:37px}.role strong{font-size:14px}.role span{font-size:10px}.nodes{grid-template-columns:minmax(0,1fr) minmax(115px,.47fr);grid-template-areas:"suite suite" "proposal request" "repaired admit";padding:14px 15px;row-gap:21px;column-gap:19px}.suite{margin-left:0;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:5px 10px}.origin,.down-arrow{display:none}.suite .rules{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.rule{padding:3px 4px}.cached{grid-column:2;grid-row:1;margin:0;border:0;padding:0;justify-content:flex-end}.suite h2{font-size:16px}.trace{padding:9px}.trace h2,.decision h2{font-size:15px}.decision p{font-size:12px}figcaption{align-items:flex-start}.controls{flex-wrap:wrap;justify-content:flex-end}.controls button{min-height:32px}}
+@container(max-width:540px){.roles{gap:3px}.role{justify-content:center;flex-direction:column;text-align:center}.role img{width:35px;height:37px}.role span{display:none}.nodes{grid-template-columns:minmax(0,1fr);grid-template-areas:"suite" "proposal" "request" "repaired" "admit";row-gap:13px;padding:12px 12px 12px 20px}.suite{padding:7px 9px}.rule strong{font-size:12px}.rule span{font-size:11px}.cached{font-size:10px;gap:3px}.input-chips{gap:2px}.input-chips b{min-width:14px;font-size:10px}.trace{padding:8px 10px}.opline{margin:7px 0}.op{font-size:11px;padding:4px 5px}.verdicts{margin-top:6px;padding-top:5px}.trace h2{font-size:15px}.decision{border-top:0;border-left:2px solid;padding:3px 7px;margin-left:15px;gap:5px}.decision>div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.decision h2{font-size:13px}.decision p{margin:0;font-size:11px}.branch-sign{font-size:15px}figcaption{flex-wrap:wrap;gap:7px;padding:9px 12px}.explain{min-height:0}.controls button{padding:5px 8px;min-height:30px}.threshold{font-size:12px}.role strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#signal,#signal-halo{display:none}}
+
+
+@container(max-width:540px){.opline{display:grid;grid-template-columns:minmax(0,.8fr) 8px minmax(0,1.38fr) 8px minmax(0,1.03fr);column-gap:2px}.op{display:grid;place-items:center;align-self:stretch;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:4px 2px}.opline i{min-width:0;width:100%}}
+
+.role { position: relative; }
+.role.writer { --role-color: var(--blue); }
+.role.runner { --role-color: var(--green); }
+.role.judge { --role-color: var(--purple); }
+.role::after {
+  content: ""; position: absolute; height: 2px; bottom: -9px; left: 0; right: 8px;
+  background: var(--role-color); transform: scaleX(0); transform-origin: left;
+}
+.role[data-working]::after { transform: scaleX(1); }
+.role[data-working] img { transform: translateY(-2px) rotate(-3deg); }
+#method[data-phase="0"] .suite { border-color: var(--blue); }
+.trace[data-scanning] { box-shadow: 0 0 0 1px var(--green); }
+.phase-navigation {
+  display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); align-items: stretch;
+  padding: 2px clamp(8px,2.4vw,24px) 0; gap: 3px; background: #fff;
+}
+.phase-stop {
+  position: relative; border: 0; padding: 9px 1px 6px; min-height: 34px; background: transparent;
+  color: var(--muted); cursor: pointer; font: inherit; font-size: 11px; font-weight: 500; line-height: 1.12;
+}
+.phase-stop::before,.phase-stop::after {
+  content: ""; position: absolute; left: 2px; right: 2px; top: 0; height: 3px; border-radius: 1px;
+}
+.phase-stop::before { background: #e2e0e8; }
+.phase-stop::after { background: var(--purple); transform: scaleX(var(--played,0)); transform-origin: left; }
+.phase-stop[data-complete]::after { transform: scaleX(1); }
+.phase-stop[aria-pressed="true"] { font-weight: 700; color: #4a3c66; }
+.phase-stop:hover { color: var(--purple); text-decoration: underline; }
+.phase-stop:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
+@container (max-width: 540px) {
+  .phase-navigation { gap: 1px; padding-inline: 5px; }
+  .phase-stop { font-size: 9px; min-height: 37px; }
+  .role::after { bottom: -7px; right: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .role::after { transition: transform .35s cubic-bezier(.2,.75,.24,1); }
+  .role img { transition: transform .38s cubic-bezier(.2,.75,.24,1); }
+  body[data-playing="true"] .trace[data-scanning] .op[data-hit] { animation: observe-op .45s ease-out; }
+  body[data-playing="true"] .decision[data-active] .branch-sign { animation: stamp-decision .45s ease-out; }
+  @keyframes observe-op { from { transform: translateY(2px); opacity: .55; } to { transform: none; opacity: 1; } }
+  @keyframes stamp-decision { 0% { transform: scale(.75); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #routing-trail { display:none; }
+  .role[data-working] img { transform: none; }
+}
+</style>
+<link rel="stylesheet" href="figure-type.css">
+</head>
+<body>
+<main>
+<header class="standalone-head"><a href="https://xinjian-yi.github.io/SRT/">Self-Regression-Test</a><h1>A worked example in passage reranking</h1><p>A new reranker still returns the right answer first. Replaying the same behavioral contract reveals what the edit broke.</p></header>
+<figure id="method" aria-label="An animated example of skill admission and bounded repair">
+<div class="roles">
+  <div class="role writer"><img width="55" height="55" src="media/method/synthesizer.webp" alt=""><div><strong>Synthesizer</strong><span>Builds the test suite</span></div></div>
+  <div class="role runner"><img width="55" height="55" src="media/method/executor.webp" alt=""><div><strong>Executor</strong><span>Replays each revision</span></div></div>
+  <div class="role judge"><img width="55" height="55" src="media/method/controller.webp" alt=""><div><strong>Controller</strong><span>Reviews the verdicts</span></div></div>
+</div>
+<div class="nodes" id="nodes">
+<svg id="wires" aria-hidden="true" focusable="false"><defs><marker id="arrow-source" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#7899a9"/></marker><marker id="arrow-reuse" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#7899a9"/></marker><marker id="arrow-failure" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#b68d5a"/></marker><marker id="arrow-feedback" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#ab8151"/></marker><marker id="arrow-success" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#729781"/></marker></defs><g id="routes"></g><path id="routing-trail" pathLength="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" opacity="0"/><circle id="signal-halo" r="7" fill="#fff" opacity="0"/><circle id="signal" r="3.5" opacity="0"/></svg>
+<aside class="suite" id="suite" aria-labelledby="suite-title">
+  <div class="origin">Previously verified runs</div><div class="down-arrow" aria-hidden="true">↓</div>
+  <h2 id="suite-title"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M5 8V6a4 4 0 018 0v2M3 8h12v8H3zm6 3v2"/></svg>Frozen suite <i>R<sub>k</sub></i></h2>
+  <div class="rules"><button class="rule" type="button" disabled aria-pressed="false" aria-label="Inspect the outcome predicate" data-key="outcome"><strong>Outcome</strong><span>A ranks first</span></button><button class="rule" type="button" disabled aria-pressed="false" aria-label="Inspect the trace predicate" data-key="trace"><strong>Trace</strong><span>Deduplicate before ranking</span></button><button class="rule" type="button" disabled aria-pressed="false" aria-label="Inspect the negative predicate" data-key="negative"><strong>Negative</strong><span>No repeated passages</span></button></div>
+  <p class="cached">Cached input <span class="input-chips"><b>A</b><b>B</b><b>B</b><b>C</b></span></p>
+</aside>
+<section class="trace proposal" id="proposal" aria-label="Proposed edit"><div class="trace-head"><h2>Proposed edit</h2><i class="var">s′<sub>k</sub></i></div><div class="opline" aria-label="Execution trace"><span class="op">Retrieve</span><i></i><span class="op skip">No deduplication</span><i></i><span class="op">Cross-encode</span></div><div class="results-line">Top three <span class="chips"><b>A</b><b>B</b><b class="dup">B</b></span></div><div class="verdicts"><span class="verdict" data-value="pass" data-check="outcome" aria-label="Outcome pass"><b aria-hidden="true">✓</b>Outcome</span><span class="verdict" data-value="fail" data-check="trace" aria-label="Trace fail"><b aria-hidden="true">×</b>Trace</span><span class="verdict" data-value="fail" data-check="negative" aria-label="Negative fail"><b aria-hidden="true">×</b>Negative</span></div></section>
+<div class="decision request" id="request"><span class="branch-sign" aria-hidden="true">↶</span><div><h2>Request repair</h2><p>Send the failing checks to the proposer.</p></div></div>
+<section class="trace repaired" id="repaired" aria-label="Repaired edit"><div class="trace-head"><h2>Repaired edit</h2><i class="var">s″<sub>k</sub></i></div><div class="opline" aria-label="Execution trace"><span class="op">Retrieve</span><i></i><span class="op keep">Deduplicate</span><i></i><span class="op">Cross-encode</span></div><div class="results-line">Top three <span class="chips"><b>A</b><b>B</b><b>C</b></span></div><div class="verdicts"><span class="verdict" data-value="pass" data-check="outcome" aria-label="Outcome pass"><b aria-hidden="true">✓</b>Outcome</span><span class="verdict" data-value="pass" data-check="trace" aria-label="Trace pass"><b aria-hidden="true">✓</b>Trace</span><span class="verdict" data-value="pass" data-check="negative" aria-label="Negative pass"><b aria-hidden="true">✓</b>Negative</span></div></section>
+<div class="decision admit" id="admit"><span class="branch-sign" aria-hidden="true">✓</span><div><h2>Commit <i>v + 1</i></h2><p>All three checks pass on the original suite.</p></div></div>
+</div>
+<nav class="phase-navigation" aria-label="Choose a replay step" hidden></nav>
+<figcaption>
+  <div class="explain"><strong id="phase">Same input, same tests</strong><span id="description">Both revisions rank A first. Reinstating deduplication repairs the execution trace and removes the duplicate B.</span></div>
+  <div class="controls" hidden><button type="button" id="run" aria-controls="nodes"><span class="glyph" aria-hidden="true">↻</span><span id="run-label">Replay</span></button><button id="compare" type="button" aria-controls="nodes">Compare both</button></div>
+</figcaption>
+</figure>
+<p class="threshold">SRT retains the current skill if the critical-failure fraction exceeds <i>β</i> or the repair budget is exhausted. <a href="https://arxiv.org/pdf/2611.36802#page=5" target="_blank" rel="noreferrer">Figure 2 and Algorithm 1</a></p>
+<div id="announcement" class="sr" role="status"></div>
+</main>
+<script>const $=s=>document.querySelector(s);
+const nodes=$('#nodes'), suite=$('#suite'), proposal=$('#proposal'), repaired=$('#repaired'), request=$('#request'), admit=$('#admit');
+const motions=matchMedia('(prefers-reduced-motion: reduce)');
+const criteria=[
+ {key:'outcome',test:r=>r.ranked[0]==='A',message:'A remains first in both revisions. The outcome check alone would accept the uncorrected edit.'},
+ {key:'trace',test:r=>r.trace.includes('deduplicate')&&r.trace.indexOf('deduplicate')<r.trace.indexOf('cross-encode'),message:'The proposal skips deduplication before the cross-encoder. The repair restores that step in the execution trace.'},
+ {key:'negative',test:r=>new Set(r.ranked).size===r.ranked.length,message:'The third result repeats B in the proposal. After deduplication, the first three passages are A, B and C.'}
+];
+const cachedInput=Object.freeze(['A','B','B','C']);
+function replay(useHelper){
+ const trace=useHelper?['retrieve','deduplicate','cross-encode']:['retrieve','cross-encode'];
+ const ranked=(useHelper?[...new Set(cachedInput)]:[...cachedInput]).slice(0,3);
+ const run={trace,ranked};return {...run,checks:criteria.map(c=>c.test(run))};
+}
+const runs=[replay(false),replay(true)];
+const phases=[
+ [0,'Freeze the behavioral contract','The synthesizer turns verified runs into three predicates. The cached input and suite stay fixed throughout both replays.'],
+ [1.9,'Replay the proposed edit','The proposal replaces BM25 with a cross-encoder and drops the inherited deduplication step.'],
+ [4.4,'Inspect the first replay','A still ranks first. The trace skips deduplication, and the duplicate B violates the negative check.'],
+ [6.8,'Return the failing checks','The failures are within the repair threshold. The controller sends the input and both violations to the upstream proposer.'],
+ [9.05,'Replay the repair','The proposer restores deduplication. The executor reruns the same cached input and the same predicates.'],
+ [11.65,'Check the repaired trace','The cross-encoder now receives distinct passages. A, B and C satisfy all three checks.'],
+ [13.8,'Admit the repaired skill','The controller commits the repaired revision as version v + 1. The cross-encoder and the inherited behavior both survive.'],
+ [15.6,'Same input, same tests','Both revisions rank A first. Reinstating deduplication repairs the execution trace and removes the duplicate B.']
+];
+const end=phases.at(-1)[0], routeElements={}, ns='http://www.w3.org/2000/svg';
+let t=motions.matches?end:0, intent=!motions.matches, visible=!embedded, raf=0, prev=null, activeRule='', stateKey='',lastSize='';
+const stopNames = ['Freeze','Propose','Test','Return','Repair','Retest','Commit','Compare'];
+const inspectionTimes = [1.25,3.4,5.7,7.75,10.45,12.7,14.6,end];
+const phaseNav = document.querySelector('.phase-navigation');
+const stepButtons = phases.map((phase,index) => {
+ const button = document.createElement('button');
+ button.type = 'button'; button.className = 'phase-stop'; button.textContent = stopNames[index];
+ button.setAttribute('aria-label', 'Step ' + (index+1) + '. ' + phase[1]);
+ button.setAttribute('aria-controls', 'nodes'); button.title = phase[1];
+ button.addEventListener('click', () => seekPhase(index));
+ phaseNav.append(button); return button;
+});
+function seekPhase(index) {
+ intent=false; activeRule=''; t=inspectionTimes[index]; draw(); sync();
+ $('#announcement').textContent = $('#phase').textContent + '. ' + $('#description').textContent;
+}
+phaseNav.addEventListener('keydown',event => {
+ const i=stepButtons.indexOf(event.target);
+ const next={ArrowRight:Math.min(i+1,7),ArrowLeft:Math.max(i-1,0),Home:0,End:7}[event.key];
+ if(i<0||next===undefined)return;
+ event.preventDefault(); stepButtons[next].focus(); seekPhase(next);
+});
+phaseNav.hidden=false;
+const workers = [...document.querySelectorAll('.role')];
+const responsible = [0,1,1,2,1,1,2,-1];
+const trail = $('#routing-trail');
+const lengths = {};
+let previousRoute='', progressTick=-1;
+function makeRoutes(){
+ const bounds=nodes.getBoundingClientRect();
+ const point=(el,side,ratio=.5)=>{const r=el.getBoundingClientRect(),x=r.left-bounds.left,y=r.top-bounds.top;
+  return [side==='left'?x:side==='right'?x+r.width:x+r.width*ratio,side==='top'?y:side==='bottom'?y+r.height:y+r.height*ratio];};
+ const paths={};
+ function between(id,from,to,horizontal,via){const [a,b]=from,[x,y]=to;
+  if(via!==undefined){paths[id]='M '+a+' '+b+' V '+via+' H '+x+' V '+y;return}
+  paths[id]=horizontal?'M '+a+' '+b+' C '+(a+(x-a)*.55)+' '+b+' '+(x-(x-a)*.55)+' '+y+' '+x+' '+y:'M '+a+' '+b+' C '+a+' '+(b+(y-b)*.54)+' '+x+' '+(y-(y-b)*.54)+' '+x+' '+y;
+ }
+ const narrow=nodes.clientWidth<=540, middle=nodes.clientWidth<=730;
+ if(narrow){
+  between('source',point(suite,'bottom',.24),point(proposal,'top',.24),false);
+  const start=point(suite,'left',.73),finish=point(repaired,'left',.43),edge=6;
+  paths.reuse='M '+start[0]+' '+start[1]+' H '+edge+' V '+finish[1]+' H '+finish[0];
+  between('failure',point(proposal,'bottom',.22),point(request,'top',.18),false);
+  between('feedback',point(request,'bottom',.60),point(repaired,'top',.62),false);
+  between('success',point(repaired,'bottom',.22),point(admit,'top',.18),false);
+ }else{
+  if(middle){between('source',point(suite,'bottom',.30),point(proposal,'top',.48),false);
+   const a=point(suite,'left',.63),b=point(repaired,'left',.45);paths.reuse='M '+a[0]+' '+a[1]+' H 5 V '+b[1]+' H '+b[0];
+  }else{between('source',point(suite,'right',.31),point(proposal,'left',.38),true);between('reuse',point(suite,'right',.72),point(repaired,'left',.39),true);}
+  between('failure',point(proposal,'right',.52),point(request,'left',.50),true);
+  const a=point(request,'bottom',.48),b=point(repaired,'top',.76);
+  between('feedback',a,b,false,b[1]-13);
+  between('success',point(repaired,'right',.52),point(admit,'left',.50),true);
+ }
+ for(const [id,color] of Object.entries({source:'#7899a9',reuse:'#7899a9',failure:'#b68d5a',feedback:'#ab8151',success:'#729781'})){
+  let p=routeElements[id];if(!p){p=document.createElementNS(ns,'path');p.id='wire-'+id;p.setAttribute('class',id);p.setAttribute('stroke',color);p.setAttribute('marker-end','url(#arrow-'+id+')');$('#routes').append(p);routeElements[id]=p}
+  p.setAttribute('d',paths[id]); lengths[id]=p.getTotalLength();
+ }
+ previousRoute=''; draw();
+}
+function moveSignal(name,position){
+ const dot=$('#signal'),halo=$('#signal-halo'),p=routeElements[name];
+ if(!p||motions.matches||!intent||activeRule||t>=end){dot.setAttribute('opacity',0);halo.setAttribute('opacity',0);trail.setAttribute('opacity',0);return}
+ const u=Math.max(0,Math.min(1,position)),v=u*u*(3-2*u),q=p.getPointAtLength(v*lengths[name]);
+ if(previousRoute!==name){
+  trail.setAttribute('d',p.getAttribute('d'));trail.setAttribute('stroke',p.getAttribute('stroke'));previousRoute=name;
+ }
+ const length=Math.min(.40,17/Math.max(1,lengths[name]),v);
+ trail.setAttribute('stroke-dasharray',length+' '+(1.1-length));
+ trail.setAttribute('stroke-dashoffset',-(v-length));trail.setAttribute('opacity','.9');
+ for(const el of [dot,halo]){el.setAttribute('cx',q.x);el.setAttribute('cy',q.y);el.setAttribute('opacity',el===dot?'1':'.83')}
+ dot.setAttribute('fill',p.getAttribute('stroke'));
+}
+const traceParts = new Map([proposal,repaired].map(card=>[card,{
+ ops:[...card.querySelectorAll('.op')], chips:[...card.querySelectorAll('.chips b')],
+ verdicts:[...card.querySelectorAll('.verdict')]
+}]));
+function paintTrace(card,run,beg,result){
+ const parts=traceParts.get(card);
+ const finished=t>=end,spoken=t>=result,scanning=t>=beg&&t<result+1.3;
+ card.toggleAttribute('data-scanning',scanning);
+ parts.ops.forEach((e,i)=>e.toggleAttribute('data-hit',scanning&&t>=beg+i*.52&&t<beg+(i+1)*.52));
+ parts.chips.forEach((e,i)=>{const shown=finished||t>=result-.46+i*.13;const text=shown?run.ranked[i]:'·';if(e.textContent!==text)e.textContent=text;e.classList.toggle('dup',shown&&i===2&&run.ranked[1]===run.ranked[2])});
+ parts.verdicts.forEach((e,i)=>{const shown=finished||spoken&&t>=result+i*.25,pass=run.checks[i];e.dataset.value=pass?'pass':'fail';
+  e.toggleAttribute('data-hidden',!shown);e.toggleAttribute('data-focus',e.dataset.check===activeRule);const label=criteria[i].key+' '+(shown?(pass?'pass':'fail'):'pending');
+  if(e.getAttribute('aria-label')!==label){e.querySelector('b').textContent=shown?(pass?'✓':'×'):'·';e.setAttribute('aria-label',label)}});
+ if(activeRule)card.dataset.focus=activeRule;else delete card.dataset.focus;
+}
+function draw(){
+ let phase=0;while(phase+1<phases.length&&t>=phases[phase+1][0])phase++;
+ const k=phase+'|'+activeRule;
+ if(k!==stateKey){stateKey=k;const rule=criteria.find(c=>c.key===activeRule),text=phases[phase];
+  $('#phase').textContent=rule?rule.key[0].toUpperCase()+rule.key.slice(1)+' predicate':text[1];$('#description').textContent=rule?rule.message:text[2];
+  workers.forEach((role,i)=>role.toggleAttribute('data-working',i===responsible[phase]&&!activeRule));
+  stepButtons.forEach((button,i)=>{
+   button.setAttribute('aria-pressed',String(i===phase));
+   button.toggleAttribute('data-complete',i<phase || phase===7);
+   button.style.removeProperty('--played');
+  });
+  progressTick=-1;
+  $('#method').dataset.phase=String(phase);document.querySelectorAll('.rule').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.key===activeRule)));
+ }
+ if(phase<7){
+  const progress=Math.min(1,(t-phases[phase][0])/(phases[phase+1][0]-phases[phase][0]));
+  const percent=Math.round(progress*100);
+  if(percent!==progressTick){stepButtons[phase].style.setProperty('--played',percent/100);progressTick=percent}
+ }
+ paintTrace(proposal,runs[0],2.05,4.45);paintTrace(repaired,runs[1],9.15,11.65);
+ request.toggleAttribute('data-active',phase===3);admit.toggleAttribute('data-active',phase===6);
+ const route=t<2?['source',t/2]:t>=5.45&&t<6.85?['failure',(t-5.45)/1.4]:t>=6.85&&t<8.36?['feedback',(t-6.85)/1.51]:t>=8.36&&t<9.36?['reuse',t-8.36]:t>=12.5&&t<14.1?['success',(t-12.5)/1.6]:['',0];
+ moveSignal(...route);
+}
+function sync(){
+ const running=visible&&intent&&!document.hidden&&t<end;
+ if(running&&!raf){prev=null;raf=requestAnimationFrame(tick)}else if(!running){cancelAnimationFrame(raf);raf=0;prev=null}
+ const next=t>=end?'Replay':intent?'Pause':'Play';
+ $('#run-label').textContent=next;$('#run .glyph').textContent=next==='Replay'?'↻':next==='Pause'?'Ⅱ':'▶';
+ $('#run').setAttribute('aria-label',next+' the method animation');document.body.dataset.playing=String(running);
+}
+function tick(now){raf=0;if(prev!==null)t=Math.min(end,t+(now-prev)/1000);prev=now;
+ draw();if(t>=end){intent=false;sync()}else raf=requestAnimationFrame(tick);
+}
+function compare(rule=''){t=end;intent=false;activeRule=rule;draw();sync();$('#announcement').textContent=$('#description').textContent;}
+$('#run').addEventListener('click',()=>{if(t>=end){t=0;intent=true;activeRule=''}else intent=!intent;draw();sync()});
+$('#compare').addEventListener('click',()=>compare());
+document.querySelectorAll('.rule').forEach(b=>{b.disabled=false;b.addEventListener('click',()=>compare(activeRule===b.dataset.key?'':b.dataset.key))});
+document.querySelector('.controls').hidden=false;
+function reportHeight(){if(!embedded)return;const height=Math.ceil(document.querySelector('main').getBoundingClientRect().height);
+ if(lastSize!==height){lastSize=height;parent.postMessage({type:'srt-method-height',height},location.origin)}}
+new ResizeObserver(()=>{makeRoutes();reportHeight()}).observe(nodes);
+new ResizeObserver(reportHeight).observe(document.querySelector('main'));
+window.addEventListener('resize',makeRoutes);document.fonts.ready.then(()=>{makeRoutes();reportHeight()});
+if(embedded){window.addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='srt-method-visibility')return;visible=Boolean(e.data.visible);sync()});parent.postMessage({type:'srt-method-ready'},location.origin)}
+document.addEventListener('visibilitychange',sync);motions.addEventListener('change',()=>{if(motions.matches)compare();else sync()});
+makeRoutes();draw();sync();reportHeight();
+</script>
+</body></html>

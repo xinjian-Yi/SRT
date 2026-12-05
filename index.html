@@ -43,13 +43,16 @@
   <script src="research.js" defer></script>
   <link rel="stylesheet" href="exhibits.css">
   <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="figure-type.css">
+  <script src="motion.js" defer></script>
   <script src="exhibits.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to paper</a>
   <header class="publication paper-width paper-header" id="top">
     <h1><span class="project-name"><img src="media/srt-mark.png" width="33" height="45" alt=""><span><span class="initial">S</span>elf-<span class="initial">R</span>egression-<span class="initial">T</span>est:</span></span> <span class="title-subject"><span class="title-phrase">Persistent Behavioral Contracts</span> <span class="title-phrase">for <span class="term">Skill-Evolving</span> Agents</span></span></h1>
-    <p class="paper-thesis">SRT replays tests from earlier tasks before an agent can commit a skill edit.</p>
+    <p class="paper-thesis">Each skill carries a versioned behavioral contract. Proposed edits and their repairs face the same predicates before they can enter the library.</p>
     <ul class="paper-authors" aria-label="Authors">
           <li><a href="https://github.com/xinjian-Yi">Xinjian Yi</a><sup>1</sup>,</li>
           <li><a href="mailto:qiianruii@gmail.com">Rui Qian</a><sup>2,*</sup>,</li>
@@ -75,19 +78,17 @@
           <li><sup>9</sup> <abbr title="The Hong Kong University of Science and Technology (Guangzhou)">HKUST(GZ)</abbr></li>
     </ul>
     <p class="paper-note"><sup>*</sup> Corresponding author</p>
-    <div class="masthead-actions">
-      <nav class="paper-resources" aria-label="Paper resources">
+    <nav class="paper-resources" aria-label="Paper resources">
           <a class="paper-resource" href="https://arxiv.org/abs/2611.36802"><img src="media/arxiv-icon.png" alt="" width="16" height="16">arXiv</a>
           <a class="paper-resource" href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/github-icon.png" alt="" width="16" height="16">GitHub</a>
-          <a class="paper-resource demo-resource" href="#srt-in-action" title="Explore the SRT method figure"><img src="media/demo-icon.png" alt="" width="16" height="16">Demo</a>
-      </nav>
-      <a class="paper-sample" href="#interactive" data-benchmark="Lifelong AgentBench" data-operator="SkillRL" aria-label="Lifelong AgentBench with SkillRL: retained accuracy rises from 47.6% vanilla to 59.0% with SRT. Explore all results.">
-        <span class="sample-setting">Retained accuracy<small>Lifelong AgentBench · SkillRL</small></span>
-        <span class="sample-value"><small>Vanilla</small>47.6%</span><span class="sample-line" aria-hidden="true"></span><span class="sample-value"><small>With SRT</small>59.0%</span>
-      </a>
-    </div>
+          <a class="paper-resource demo-resource" href="#srt-in-action" title="Explore Algorithm 1"><img src="media/demo-icon.png" alt="" width="16" height="16">Demo</a>
+    </nav>
   </header>
   <main id="content">
+    <section class="publication paper-width admission-section" id="srt-in-action" aria-labelledby="admission-title">
+      <header class="admission-heading"><h2 id="admission-title">Admission under a frozen behavioral contract</h2><a href="method-figure.html">Open figure ↗</a></header>
+      <iframe class="contract-frame" src="method-figure.html" title="Algorithm 1. Interactive skill admission with a fixed predicate suite, bounded repair and severity-gated rejection"></iframe>
+    </section>
     <section class="wrap section film-layout" id="film" aria-labelledby="film-title">
       <div class="lead">
         <h2 id="film-title">Can we ship this edit?</h2>
@@ -107,21 +108,24 @@
       <button class="index-toggle" type="button" aria-expanded="false" aria-controls="paper-sections" hidden>Contents</button>
       <div class="index-links" id="paper-sections"><a href="#srt-in-action">The idea</a><a href="#method">Method</a><a href="#walkthrough">3D walkthrough</a><a href="#interactive">Results</a><a href="#evidence">Studies</a><a href="#model-pairings">Model pairs</a><a href="#repository-replay">Repository replay</a><a href="#failure-cases">Limits</a><a href="#citation">BibTeX</a></div>
     </nav>
-    <section class="publication paper-width paper-section method-animation" id="srt-in-action" aria-labelledby="animated-method-title">
+    <section class="publication paper-width paper-section method-animation" id="reranker-example" aria-labelledby="example-title">
       <header class="figure-heading">
-        <h2 id="animated-method-title">How SRT catches a hidden regression</h2>
-        <p>A reranker still returns the right passage first, but now repeats another passage. Follow the same three tests through the edit and its repair.</p>
+        <h2 id="example-title">A worked example in passage reranking</h2>
+        <p>The edit preserves the top-ranked answer but drops an inherited deduplication step. Compare the execution traces to see why the controller requests a repair.</p>
       </header>
-      <iframe class="method-frame" src="method-figure.html" title="Animated SRT method figure showing the frozen suite, two execution traces and the controller’s decisions" loading="lazy"></iframe>
-      <div class="method-links"><a href="method-figure.html">Open the interactive figure ↗</a><a href="#walkthrough">Explore the three predicate layers</a></div>
+      <iframe class="method-frame example-frame" src="reranker-example.html" title="Worked reranker example with a frozen suite and two execution traces" loading="lazy"></iframe>
+      <div class="method-links"><a href="reranker-example.html">Open the worked example ↗</a><a href="#walkthrough">Explore the three predicate layers</a></div>
     </section>
     <section class="publication paper-width paper-findings" aria-label="Main results across three benchmarks and four operators">
       <div class="finding-story">
-        <div><h2>What survives a skill edit?</h2>
-          <p class="findings-deck">SRT replays the same saved tests before and after repair. The edited reranker still ranks the right answer first. Skipping deduplication fails the trace check. Returning a repeated passage fails the negative check.</p>
-          <a class="story-link" href="#walkthrough">Inspect this edit in 3D</a>
+        <div><h2>Does persistence help at equal cost?</h2>
+          <p class="findings-deck">On Lifelong AgentBench with SkillRL, both systems saw the same proposals and could request repairs. With verifier overhead matched at 14.0%, holding the tests fixed reduced old-task erosion by 1.6 percentage points across five seeds.</p>
+          <a class="story-link" href="https://arxiv.org/html/2611.36802v1#A3.T11">Read the matched-budget ablation in Table 11 ↗</a>
         </div>
-        <img src="media/studies/duplicate-passages.webp" width="720" height="480" loading="lazy" alt="The paper’s purple robot compares two identical passage slips.">
+        <table class="ablation-comparison" aria-label="Old-task erosion and verifier overhead for three repair-enabled variants on Lifelong AgentBench with SkillRL">
+          <thead><tr><th scope="col">Tests during repair</th><th scope="col">Erosion <small>pp</small></th><th scope="col">Overhead</th></tr></thead>
+          <tbody><tr><th scope="row">Persistent</th><td>7.3</td><td>14.0%</td></tr><tr><th scope="row">Regenerated, matched</th><td>8.9</td><td>14.0%</td></tr><tr><th scope="row">Regenerated, uncapped</th><td>7.1</td><td>23.1%</td></tr></tbody>
+        </table>
       </div>
       <dl class="finding-values">
         <div><dt>Retained accuracy gain</dt><dd>8.3 <small>to</small> 11.4 <small>pp</small></dd></div>
@@ -180,7 +184,7 @@
                   <div class="plane outcome-plane"><div class="plane-signal signal-outcome"><i></i><i></i><i></i></div><span class="plane-mark"><span class="pass-mark">✓</span><span class="fail-mark">×</span></span><span class="plane-name">Outcome</span></div>
               </div></div>
             </div>
-            <div class="scene-controls"><span>Predicate layers</span><button type="button" id="layer-toggle" hidden>Stack layers</button></div>
+            <div class="scene-controls"><span class="layer-reading">Predicate layers</span><button type="button" class="scan-layers" hidden>Run checks</button><button type="button" id="layer-toggle" hidden>Stack layers</button></div>
           </div>
 
           <div class="edit-state accepted">

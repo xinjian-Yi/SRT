@@ -1,0 +1,38 @@
+.stack-scene .layer-reading { margin-right: auto; }
+.scene-controls .scan-layers { margin-right: 3px; }
+.plane .scan-face { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.scan-face i {
+  position: absolute; left: -32%; top: -20%; width: 28%; height: 140%; opacity: 0;
+  border-right: 2px solid currentColor; background: linear-gradient(90deg, transparent, currentColor);
+}
+.plane .scan-face { color: var(--pass); }
+#proposal:checked ~ .edit-panels :is(.trace-plane,.negative-plane) .scan-face { color: var(--fail); }
+.plot-segment:has(.pair-bridge) { background: transparent; }
+.pair-bridge { display: block; position: absolute; inset: 0; background: var(--folio-accent); transform-origin: left center; }
+
+
+.admission-section { margin: clamp(24px, 3vw, 43px) auto 0; scroll-margin-top: 12px; }
+.admission-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.admission-heading h2 { margin: 0; color: var(--folio-ink); font: 400 clamp(25px, 2.75vw, 39px)/1.14 var(--font-display); letter-spacing: -.044em; text-align: left; }
+.admission-heading a { flex: 0 0 auto; color: var(--folio-accent); font-size: 13px; }
+.contract-frame { display: block; border: 0; width: 100%; height: 545px; }
+@media (max-width: 720px) { .contract-frame { height: 768px; } }
+@media (max-width: 480px) {
+  .admission-heading { align-items: center; }
+  .admission-heading h2 { max-width: 22ch; font-size: clamp(23px, 5.8vw, 29px); }
+  .admission-heading a { font-size: 12px; }
+  .contract-frame { height: 915px; }
+}
+@media (max-width: 375px) {
+  .scene-controls { margin-inline: 8px; }
+  .scene-controls button { padding-inline: 6px; }
+}
+
+.finding-story:has(.ablation-comparison) { grid-template-columns: minmax(0,1.35fr) minmax(260px,1fr); }
+.ablation-comparison { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.ablation-comparison th, .ablation-comparison td { padding: 8px 6px; border-bottom: 1px solid var(--folio-faint); text-align: right; }
+.ablation-comparison th:first-child { text-align: left; }
+.ablation-comparison thead th { border-top: 2px solid var(--folio-accent); font-size: 12px; }
+.ablation-comparison tbody th { font-weight: 500; }
+.ablation-comparison tbody tr:first-child { color: var(--folio-accent); background: var(--folio-wash); }
+@media (max-width: 670px) { .finding-story:has(.ablation-comparison) { grid-template-columns: 1fr; } }

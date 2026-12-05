@@ -103,13 +103,6 @@ function selectedIndex() {
 
 makePlot();
 showSetting(dataRows[selectedIndex()]);
-const sample = document.querySelector('.paper-sample');
-sample.addEventListener('click', () => {
-  const row = dataRows.find(item =>
-    item.dataset.benchmark === sample.dataset.benchmark && item.dataset.operator === sample.dataset.operator
-  );
-  showSetting(row);
-});
 document.querySelector('#settings').hidden = false;
 document.querySelector('.browse-settings').hidden = false;
 document.querySelector('#settings').addEventListener('change', () => showSetting(dataRows[selectedIndex()]));

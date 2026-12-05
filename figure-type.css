@@ -1,0 +1,26 @@
+/* Comic Neue is distributed under the SIL Open Font License in media/type/OFL.txt. */
+@font-face {
+  font-family: "Comic Neue";
+  src: url("media/type/comic-neue-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Comic Neue";
+  src: url("media/type/comic-neue-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --figure-hand: "Comic Sans MS", "Comic Neue", "Trebuchet MS", sans-serif; }
+.instrument :is(.contract-head h2, .section-head h3, .families th, tbody th, .case-label, select,
+               .feedback-line strong, .conditions dd, .narration strong, .transport button, .contract-notes summary, .legend),
+#method :is(.role, h2, .origin, .op, .rule, .explain strong, .phase-stop, button),
+.stack-scene :is(.plane-name, .layer-reading, button) {
+  font-family: var(--figure-hand);
+}
+.instrument :is(.contract-head h2, .section-head h3) { font-weight: 700; letter-spacing: -.025em; }
+.instrument :is(.math, .conditions dt, .conditions dd span, .sets, .parameters, tbody th small, .section-head h3 i) {
+  font-family: var(--math);
+}
