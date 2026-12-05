@@ -42,12 +42,14 @@
   <script src="publication.js" defer></script>
   <script src="research.js" defer></script>
   <link rel="stylesheet" href="exhibits.css">
+  <link rel="stylesheet" href="folio.css">
   <script src="exhibits.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to paper</a>
   <header class="publication paper-width paper-header" id="top">
-    <h1><span class="project-name"><img src="media/srt-mark.png" width="33" height="45" alt=""><span><em>S</em>elf-<em>R</em>egression-<em>T</em>est:</span></span> Persistent Behavioral<br> Contracts for <span class="term">Skill-Evolving</span> Agents</h1>
+    <h1><span class="project-name"><img src="media/srt-mark.png" width="33" height="45" alt=""><span><span class="initial">S</span>elf-<span class="initial">R</span>egression-<span class="initial">T</span>est:</span></span> <span class="title-subject"><span class="title-phrase">Persistent Behavioral Contracts</span> <span class="title-phrase">for <span class="term">Skill-Evolving</span> Agents</span></span></h1>
+    <p class="paper-thesis">SRT replays tests from earlier tasks before an agent can commit a skill edit.</p>
     <ul class="paper-authors" aria-label="Authors">
           <li><a href="https://github.com/xinjian-Yi">Xinjian Yi</a><sup>1</sup>,</li>
           <li><a href="mailto:qiianruii@gmail.com">Rui Qian</a><sup>2,*</sup>,</li>
@@ -73,11 +75,17 @@
           <li><sup>9</sup> <abbr title="The Hong Kong University of Science and Technology (Guangzhou)">HKUST(GZ)</abbr></li>
     </ul>
     <p class="paper-note"><sup>*</sup> Corresponding author</p>
-    <nav class="paper-resources" aria-label="Paper resources">
+    <div class="masthead-actions">
+      <nav class="paper-resources" aria-label="Paper resources">
           <a class="paper-resource" href="https://arxiv.org/abs/2611.36802"><img src="media/arxiv-icon.png" alt="" width="16" height="16">arXiv</a>
           <a class="paper-resource" href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/github-icon.png" alt="" width="16" height="16">GitHub</a>
           <a class="paper-resource demo-resource" href="#srt-in-action" title="Explore the SRT method figure"><img src="media/demo-icon.png" alt="" width="16" height="16">Demo</a>
-    </nav>
+      </nav>
+      <a class="paper-sample" href="#interactive" data-benchmark="Lifelong AgentBench" data-operator="SkillRL" aria-label="Lifelong AgentBench with SkillRL: retained accuracy rises from 47.6% vanilla to 59.0% with SRT. Explore all results.">
+        <span class="sample-setting">Retained accuracy<small>Lifelong AgentBench · SkillRL</small></span>
+        <span class="sample-value"><small>Vanilla</small>47.6%</span><span class="sample-line" aria-hidden="true"></span><span class="sample-value"><small>With SRT</small>59.0%</span>
+      </a>
+    </div>
   </header>
   <main id="content">
     <section class="wrap section film-layout" id="film" aria-labelledby="film-title">
@@ -95,12 +103,15 @@
         </video>
       </figure>
     </section>
-    <nav class="publication paper-width page-index" aria-label="Explore the paper">
-      <a href="#srt-in-action">Method in motion</a><a href="#method">Method</a><a href="#walkthrough">3D layers</a><a href="#interactive">12 results</a><a href="#evidence">Studies</a><a href="#model-pairings">Model pairs</a><a href="#repository-replay">PR replay</a><a href="#failure-cases">Limits</a>
+    <nav class="publication page-index" aria-label="Explore the paper">
+      <button class="index-toggle" type="button" aria-expanded="false" aria-controls="paper-sections" hidden>Contents</button>
+      <div class="index-links" id="paper-sections"><a href="#srt-in-action">The idea</a><a href="#method">Method</a><a href="#walkthrough">3D walkthrough</a><a href="#interactive">Results</a><a href="#evidence">Studies</a><a href="#model-pairings">Model pairs</a><a href="#repository-replay">Repository replay</a><a href="#failure-cases">Limits</a><a href="#citation">BibTeX</a></div>
     </nav>
     <section class="publication paper-width paper-section method-animation" id="srt-in-action" aria-labelledby="animated-method-title">
-      <h2 id="animated-method-title">How SRT catches a hidden regression</h2>
-      <p class="animation-intro">A new reranker still returns the right answer first. Replaying the same behavioral contract reveals what the edit broke.</p>
+      <header class="figure-heading">
+        <h2 id="animated-method-title">How SRT catches a hidden regression</h2>
+        <p>A reranker still returns the right passage first, but now repeats another passage. Follow the same three tests through the edit and its repair.</p>
+      </header>
       <iframe class="method-frame" src="method-figure.html" title="Animated SRT method figure showing the frozen suite, two execution traces and the controller’s decisions" loading="lazy"></iframe>
       <div class="method-links"><a href="method-figure.html">Open the interactive figure ↗</a><a href="#walkthrough">Explore the three predicate layers</a></div>
     </section>
@@ -113,8 +124,8 @@
         <img src="media/studies/duplicate-passages.webp" width="720" height="480" loading="lazy" alt="The paper’s purple robot compares two identical passage slips.">
       </div>
       <dl class="finding-values">
-        <div><dt>Retained accuracy</dt><dd>+8.3–11.4 <small>pp</small></dd></div>
-        <div><dt>New-task accuracy cost</dt><dd>0.8–1.5 <small>pp</small></dd></div>
+        <div><dt>Retained accuracy gain</dt><dd>8.3 <small>to</small> 11.4 <small>pp</small></dd></div>
+        <div><dt>New-task accuracy cost</dt><dd>0.8 <small>to</small> 1.5 <small>pp</small></dd></div>
         <div><dt>Default time overhead</dt><dd>≈14<small>%</small></dd></div>
       </dl>
       <p class="finding-source">Accuracy changes compare SRT with the same unwrapped operator in 12 settings. <a href="#interactive">Explore Table 1</a></p>
@@ -133,18 +144,18 @@
         <div class="table-scroll" tabindex="0" role="region" aria-label="All 12 benchmark results"><table id="paper-data" class="paper-table">
             <thead><tr><th scope="col">Benchmark and operator</th><th scope="col">Retention (%)</th><th scope="col">Adaptation (%)</th><th scope="col">Erosion (pp)</th><th scope="col">CPI</th></tr></thead>
             <tbody>
-                <tr data-benchmark="Lifelong AgentBench" data-operator="EvoSkill"><th scope="row">Lifelong AgentBench<small>EvoSkill</small></th><td><span>48.2</span> → <strong>59.1</strong></td><td><span>55.7</span> → <strong>54.3</strong></td><td><span>17.2</span> → <strong>6.6</strong></td><td><span>103.9</span> → <strong>113.4</strong></td></tr>
+                <tr data-benchmark="Lifelong AgentBench" data-operator="EvoSkill"><th scope="row">Lifelong AgentBench<small><abbr title="EvoSkill (CoEvoSkills)">EvoSkill</abbr></small></th><td><span>48.2</span> → <strong>59.1</strong></td><td><span>55.7</span> → <strong>54.3</strong></td><td><span>17.2</span> → <strong>6.6</strong></td><td><span>103.9</span> → <strong>113.4</strong></td></tr>
                 <tr data-benchmark="Lifelong AgentBench" data-operator="SkillRL"><th scope="row">Lifelong AgentBench<small>SkillRL</small></th><td><span>47.6</span> → <strong>59.0</strong></td><td><span>62.4</span> → <strong>60.9</strong></td><td><span>18.7</span> → <strong>7.3</strong></td><td><span>110.0</span> → <strong>119.9</strong></td></tr>
                 <tr data-benchmark="Lifelong AgentBench" data-operator="SkillOS"><th scope="row">Lifelong AgentBench<small>SkillOS</small></th><td><span>51.3</span> → <strong>61.4</strong></td><td><span>58.1</span> → <strong>57.0</strong></td><td><span>16.4</span> → <strong>6.1</strong></td><td><span>109.4</span> → <strong>118.4</strong></td></tr>
-                <tr data-benchmark="Lifelong AgentBench" data-operator="ALITA-G"><th scope="row">Lifelong AgentBench<small>ALITA-G</small></th><td><span>49.8</span> → <strong>60.2</strong></td><td><span>56.9</span> → <strong>55.8</strong></td><td><span>15.8</span> → <strong>6.4</strong></td><td><span>106.7</span> → <strong>116.0</strong></td></tr>
-                <tr data-benchmark="SealQA" data-operator="EvoSkill"><th scope="row">SealQA<small>EvoSkill</small></th><td><span>22.4</span> → <strong>32.8</strong></td><td><span>38.7</span> → <strong>37.9</strong></td><td><span>14.2</span> → <strong>5.1</strong></td><td><span>61.1</span> → <strong>70.7</strong></td></tr>
+                <tr data-benchmark="Lifelong AgentBench" data-operator="ALITA-G"><th scope="row">Lifelong AgentBench<small><abbr title="ALITA-G (SkillFoundry)">ALITA-G</abbr></small></th><td><span>49.8</span> → <strong>60.2</strong></td><td><span>56.9</span> → <strong>55.8</strong></td><td><span>15.8</span> → <strong>6.4</strong></td><td><span>106.7</span> → <strong>116.0</strong></td></tr>
+                <tr data-benchmark="SealQA" data-operator="EvoSkill"><th scope="row">SealQA<small><abbr title="EvoSkill (CoEvoSkills)">EvoSkill</abbr></small></th><td><span>22.4</span> → <strong>32.8</strong></td><td><span>38.7</span> → <strong>37.9</strong></td><td><span>14.2</span> → <strong>5.1</strong></td><td><span>61.1</span> → <strong>70.7</strong></td></tr>
                 <tr data-benchmark="SealQA" data-operator="SkillRL"><th scope="row">SealQA<small>SkillRL</small></th><td><span>23.1</span> → <strong>33.5</strong></td><td><span>40.2</span> → <strong>39.4</strong></td><td><span>13.5</span> → <strong>4.8</strong></td><td><span>63.3</span> → <strong>72.9</strong></td></tr>
                 <tr data-benchmark="SealQA" data-operator="SkillOS"><th scope="row">SealQA<small>SkillOS</small></th><td><span>24.0</span> → <strong>34.2</strong></td><td><span>39.1</span> → <strong>38.3</strong></td><td><span>13.1</span> → <strong>4.6</strong></td><td><span>63.1</span> → <strong>72.5</strong></td></tr>
-                <tr data-benchmark="SealQA" data-operator="ALITA-G"><th scope="row">SealQA<small>ALITA-G</small></th><td><span>23.6</span> → <strong>33.7</strong></td><td><span>39.5</span> → <strong>38.7</strong></td><td><span>13.4</span> → <strong>4.7</strong></td><td><span>63.1</span> → <strong>72.4</strong></td></tr>
-                <tr data-benchmark="OfficeQA Pro" data-operator="EvoSkill"><th scope="row">OfficeQA Pro<small>EvoSkill</small></th><td><span>55.1</span> → <strong>63.7</strong></td><td><span>67.9</span> → <strong>67.0</strong></td><td><span>11.3</span> → <strong>3.5</strong></td><td><span>123.0</span> → <strong>130.7</strong></td></tr>
+                <tr data-benchmark="SealQA" data-operator="ALITA-G"><th scope="row">SealQA<small><abbr title="ALITA-G (SkillFoundry)">ALITA-G</abbr></small></th><td><span>23.6</span> → <strong>33.7</strong></td><td><span>39.5</span> → <strong>38.7</strong></td><td><span>13.4</span> → <strong>4.7</strong></td><td><span>63.1</span> → <strong>72.4</strong></td></tr>
+                <tr data-benchmark="OfficeQA Pro" data-operator="EvoSkill"><th scope="row">OfficeQA Pro<small><abbr title="EvoSkill (CoEvoSkills)">EvoSkill</abbr></small></th><td><span>55.1</span> → <strong>63.7</strong></td><td><span>67.9</span> → <strong>67.0</strong></td><td><span>11.3</span> → <strong>3.5</strong></td><td><span>123.0</span> → <strong>130.7</strong></td></tr>
                 <tr data-benchmark="OfficeQA Pro" data-operator="SkillRL"><th scope="row">OfficeQA Pro<small>SkillRL</small></th><td><span>54.4</span> → <strong>63.1</strong></td><td><span>68.5</span> → <strong>67.3</strong></td><td><span>11.6</span> → <strong>3.7</strong></td><td><span>122.9</span> → <strong>130.4</strong></td></tr>
                 <tr data-benchmark="OfficeQA Pro" data-operator="SkillOS"><th scope="row">OfficeQA Pro<small>SkillOS</small></th><td><span>56.2</span> → <strong>64.5</strong></td><td><span>66.8</span> → <strong>66.0</strong></td><td><span>10.8</span> → <strong>3.4</strong></td><td><span>123.0</span> → <strong>130.5</strong></td></tr>
-                <tr data-benchmark="OfficeQA Pro" data-operator="ALITA-G"><th scope="row">OfficeQA Pro<small>ALITA-G</small></th><td><span>55.7</span> → <strong>64.1</strong></td><td><span>67.2</span> → <strong>66.4</strong></td><td><span>11.0</span> → <strong>3.6</strong></td><td><span>122.9</span> → <strong>130.5</strong></td></tr>
+                <tr data-benchmark="OfficeQA Pro" data-operator="ALITA-G"><th scope="row">OfficeQA Pro<small><abbr title="ALITA-G (SkillFoundry)">ALITA-G</abbr></small></th><td><span>55.7</span> → <strong>64.1</strong></td><td><span>67.2</span> → <strong>66.4</strong></td><td><span>11.0</span> → <strong>3.6</strong></td><td><span>122.9</span> → <strong>130.5</strong></td></tr>
             </tbody>
         </table></div>
       </details>
@@ -191,10 +202,45 @@
         </fieldset>
       </section>
     </section>
+    <section class="publication paper-width paper-section" id="interactive" aria-labelledby="explore-title">
+      <header class="figure-heading">
+        <h2 id="explore-title">What changes with SRT?</h2>
+        <p>Across three benchmarks and four evolution operators, each pair compares the same operator with and without SRT. <span class="plot-instruction" hidden>Select a row to inspect all four measures.</span></p>
+      </header>
+      <div class="results-spread">
+        <figure class="retention-plot" id="retention-plot" aria-labelledby="retention-title" hidden>
+          <figcaption>
+            <h3 id="retention-title">Retained accuracy (%)</h3>
+            <div class="plot-legend" aria-label="Chart symbols"><span><i class="dot vanilla"></i>Vanilla</span><span><i class="dot wrapped"></i>With SRT</span></div>
+          </figcaption>
+          <div class="plot-axis" aria-hidden="true"><span>Operator</span><div class="axis-ticks"></div><span>Vanilla → SRT</span></div>
+          <div class="plot-rows"></div>
+          <a class="plot-jump" href="#setting-detail">See all four measures ↓</a>
+        </figure>
+        <div class="result-exhibit" id="setting-detail">
+          <h3 id="result-name" aria-live="polite">Lifelong AgentBench × SkillRL</h3>
+          <p class="selection-gain" hidden><span class="gain-number"></span><span>percentage points in<br>retained accuracy</span></p>
+          <form class="result-controls" id="settings" hidden>
+            <label>Benchmark <select id="benchmark" name="benchmark"><option>Lifelong AgentBench</option><option>SealQA</option><option>OfficeQA Pro</option></select></label>
+            <label>Evolution operator <select id="operator" name="operator"><option>EvoSkill</option><option selected>SkillRL</option><option>SkillOS</option><option>ALITA-G</option></select></label>
+          </form>
+          <table class="paper-table result-table" aria-labelledby="result-name"><thead><tr><th scope="col">Measure</th><th scope="col">Vanilla</th><th scope="col">With SRT</th></tr></thead><tbody>
+                <tr><th scope="row">Retained accuracy (%)</th><td>47.6</td><td>59.0</td></tr>
+                <tr><th scope="row">Adaptation accuracy (%)</th><td>62.4</td><td>60.9</td></tr>
+                <tr><th scope="row">Capability erosion (pp)</th><td>18.7</td><td>7.3</td></tr>
+                <tr><th scope="row">CPI</th><td>110.0</td><td>119.9</td></tr>
+          </tbody></table>
+          <div class="browse-settings" hidden><button type="button" id="prev">Previous</button><output id="position">2 / 12</output><button type="button" id="next">Next</button></div>
+          <a class="return-to-row" href="#retention-plot">Back to selected row ↑</a>
+        </div>
+      </div>
+      <p class="data-source"><span>Three-seed means.</span> <a href="#evaluation-details">All values from Table 1</a></p>
+    </section>
     <section class="publication paper-width paper-section" id="results" aria-labelledby="paired-title">
-      <h2 id="paired-title">Comparison to vanilla evolution</h2>
+      <details class="original-comparisons">
+        <summary><h2 id="paired-title">Comparison to vanilla evolution</h2><span>Original plots</span></summary>
       <article class="comparison-case"><div class="case-summary"><h3>Lifelong AgentBench</h3>
-        <p class="case-note">Retention improves by 10.1–11.4 points across the four operators.</p></div>
+        <p class="case-note">Retention improves by 10.1 to 11.4 points across the four operators.</p></div>
         <div class="retention-mobile" data-benchmark="Lifelong AgentBench" hidden>
           <table aria-label="Retained accuracy by operator on Lifelong AgentBench"><thead><tr><th scope="col">Operator</th><th scope="col">Vanilla (%)</th><th scope="col">SRT (%)</th></tr></thead><tbody></tbody></table>
           <button type="button" aria-expanded="false" aria-controls="plots-lifelong">View plots</button>
@@ -205,7 +251,7 @@
         </div>
       </article>
       <article class="comparison-case"><div class="case-summary"><h3>SealQA</h3>
-        <p class="case-note">Retention improves by 10.1–10.4 points across the four operators.</p></div>
+        <p class="case-note">Retention improves by 10.1 to 10.4 points across the four operators.</p></div>
         <div class="retention-mobile" data-benchmark="SealQA" hidden>
           <table aria-label="Retained accuracy by operator on SealQA"><thead><tr><th scope="col">Operator</th><th scope="col">Vanilla (%)</th><th scope="col">SRT (%)</th></tr></thead><tbody></tbody></table>
           <button type="button" aria-expanded="false" aria-controls="plots-sealqa">View plots</button>
@@ -216,7 +262,7 @@
         </div>
       </article>
       <article class="comparison-case"><div class="case-summary"><h3>OfficeQA Pro</h3>
-        <p class="case-note">Retention improves by 8.3–8.7 points across the four operators.</p></div>
+        <p class="case-note">Retention improves by 8.3 to 8.7 points across the four operators.</p></div>
         <div class="retention-mobile" data-benchmark="OfficeQA Pro" hidden>
           <table aria-label="Retained accuracy by operator on OfficeQA Pro"><thead><tr><th scope="col">Operator</th><th scope="col">Vanilla (%)</th><th scope="col">SRT (%)</th></tr></thead><tbody></tbody></table>
           <button type="button" aria-expanded="false" aria-controls="plots-officeqa">View plots</button>
@@ -226,6 +272,7 @@
           <figure><a class="zoom" href="media/comparisons/officeqa-srt.png" data-heading="OfficeQA Pro / With SRT"><img src="media/comparisons/officeqa-srt.png" alt="With SRT retained accuracy on OfficeQA Pro: EvoSkill 63.7%, SkillRL 63.1%, SkillOS 64.5%, ALITA-G 64.1%." loading="lazy" width="648" height="421"></a><figcaption>With SRT</figcaption></figure>
         </div>
       </article>
+      </details>
     </section>
     <section class="publication paper-width paper-section" id="baselines" aria-labelledby="compare-title">
       <h2 id="compare-title">Comparison to other safeguards</h2>
@@ -238,28 +285,11 @@
         <figure><a class="zoom" href="media/comparisons/tradeoff-srt.png" data-heading="SRT (ours) / Lifelong AgentBench × SkillRL"><img src="media/comparisons/tradeoff-srt.png" width="501" height="401" loading="lazy" alt="SRT (ours): 7.3 points of erosion and 60.9% new-task accuracy."></a><figcaption>SRT (ours)<small>7.3 pp erosion<br>60.9% adaptation</small></figcaption></figure>
       </div>
     </section>
-    <section class="publication paper-width paper-section" id="interactive" aria-labelledby="explore-title">
-      <h2 id="explore-title">Explore all twelve settings</h2>
-      <p class="exhibit-intro">Choose a benchmark and an evolution operator to compare the published results with and without SRT.</p>
-      <div class="result-exhibit">
-        <form class="result-controls" id="settings" hidden>
-          <label>Benchmark <select id="benchmark" name="benchmark"><option>Lifelong AgentBench</option><option>SealQA</option><option>OfficeQA Pro</option></select></label>
-          <label>Evolution operator <select id="operator" name="operator"><option>EvoSkill</option><option selected>SkillRL</option><option>SkillOS</option><option>ALITA-G</option></select></label>
-        </form>
-        <h3 id="result-name" aria-live="polite">Lifelong AgentBench × SkillRL</h3>
-        <table class="paper-table result-table" aria-labelledby="result-name"><thead><tr><th scope="col">Measure</th><th scope="col">Vanilla</th><th scope="col">With SRT</th></tr></thead><tbody>
-              <tr><th scope="row">Retained accuracy (%)</th><td>47.6</td><td>59.0</td></tr>
-              <tr><th scope="row">Adaptation accuracy (%)</th><td>62.4</td><td>60.9</td></tr>
-              <tr><th scope="row">Capability erosion (pp)</th><td>18.7</td><td>7.3</td></tr>
-              <tr><th scope="row">CPI</th><td>110.0</td><td>119.9</td></tr>
-        </tbody></table>
-        <div class="browse-settings" hidden><button type="button" id="prev">Previous</button><output id="position">2 / 12</output><button type="button" id="next">Next</button></div>
-      </div>
-      <p class="data-source"><a href="#evaluation-details">All values from Table 1</a></p>
-    </section>
     <section id="evidence" class="publication paper-width paper-section evidence-section" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">A closer look at the evidence</h2>
-      <p class="exhibit-intro">Four studies ask what the tests preserve, how they fail, and what reviewers can learn from them.</p>
+      <header class="figure-heading">
+        <h2 id="evidence-title">What do persistent tests catch or miss?</h2>
+        <p>Four studies ask what the tests preserve, which failures escape them, and what a reviewer can learn from a failed check.</p>
+      </header>
       <div class="studies"><nav class="study-nav" aria-label="Choose a study"><a href="#study-persistence">Persistent tests</a><a href="#study-paraphrases">Paraphrases</a><a href="#study-audits">Natural edits</a><a href="#study-review">Human review</a></nav>
         <article class="study" id="study-persistence" aria-labelledby="title-persistence">
           <div class="study-text"><div class="study-reading"><strong>1.6<small>pp</small></strong><span>less erosion at equal verifier cost</span></div>
@@ -279,7 +309,7 @@
         </article>
         <article class="study" id="study-audits" aria-labelledby="title-audits">
           <div class="study-text"><div class="study-reading"><strong>0.85<small></small></strong><span>F1 on naturally proposed edits</span></div>
-            <div><h3 id="title-audits">How well does SRT detect real regressions?</h3><p>The authors sampled 150 updates from the operators, 50 per benchmark, stratified by the controller’s decision. SRT reached F1 0.85 (95% interval 0.79–0.90). The independent audit of 600 curated updates reported F1 0.90.</p></div>
+            <div><h3 id="title-audits">How well does SRT detect real regressions?</h3><p>The authors sampled 150 updates from the operators, 50 per benchmark, stratified by the controller’s decision. SRT reached F1 0.85 (95% interval 0.79 to 0.90). The independent audit of 600 curated updates reported F1 0.90.</p></div>
           </div>
           <figure class="study-figure"><a class="zoom" data-heading="Figure 9 · Natural edits" href="media/studies/natural-audit.png"><img width="1600" height="550" loading="lazy" src="media/studies/natural-audit.png" alt="Natural-edit audit F1 with confidence intervals, F1 by benchmark, and the effect of retiring incorrect predicates."></a>
             <figcaption><a href="https://arxiv.org/pdf/2611.36802#page=26">Figure 9 in the paper&nbsp;↗</a><span>Click the plot to enlarge</span></figcaption>

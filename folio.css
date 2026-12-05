@@ -1,0 +1,285 @@
+/* Hallmark · custom · research folio · redesign: restyle · a shared axis ties each skill operator to its paired result. */
+/* Critique: preserve the centered paper masthead, use a serif voice for the research question, and set the twelve measurements on one reading plane. */
+/* Hallmark · reworded "Explore all twelve settings" to "What changes with SRT?" · the new comparison answers the research question visually */
+/* Hallmark · reworded "A closer look at the evidence" to "What do persistent tests catch or miss?" · the four studies test the contract and its limits */
+/* The white backdrop matches the paper figures. The full scholarly title, proper names and numerical intervals are part of the manuscript. */
+:root {
+  --folio-ink: #28253a;
+  --folio-muted: #555463;
+  --folio-accent: #534180;
+  --folio-stroke: #cec9d7;
+  --folio-faint: #e6e2e9;
+  --folio-wash: #f6f4f8;
+  --folio-selected: #ece8f4;
+  --folio-tab-height: 49px;
+}
+html { scroll-padding-top: calc(var(--folio-tab-height) + 6px); }
+.paper-header { width: min(calc(100% - 40px), 1090px); padding-top: clamp(31px, 4.4vw, 65px); }
+.paper-header h1 {
+  margin: 0 auto; color: var(--folio-ink);
+  font-size: clamp(34px, 4.55vw, 65px); line-height: 1.05; letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.project-name .initial { color: var(--folio-accent); }
+.paper-header .title-phrase { white-space: nowrap; }
+.paper-header .paper-thesis {
+  max-width: 68ch; margin: 15px auto 21px; text-wrap: balance;
+  font: 400 clamp(17px, 1.52vw, 22px)/1.38 var(--font-display); color: var(--folio-muted);
+}
+.paper-header .paper-authors { max-width: 760px; line-height: 1.48; }
+.paper-header .paper-resources { align-items: center; gap: 8px; margin-top: 15px; }
+.paper-header .paper-resource { min-height: 42px; padding: 8px 17px; gap: 8px; font-weight: 550; }
+.paper-header .paper-resource:hover { background: var(--folio-accent); }
+.paper-header .paper-resource:focus-visible { outline-color: var(--focus); }
+
+.masthead-actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 10px 24px; margin-top: 17px;
+}
+.paper-header .masthead-actions .paper-resources { margin: 0; }
+.paper-header .paper-sample {
+  display: inline-flex; align-items: center; gap: 9px; padding: 3px 0 3px 24px;
+  border-left: 1px solid var(--folio-stroke); text-align: left; text-decoration: none;
+  color: var(--folio-ink); font-variant-numeric: tabular-nums;
+}
+.paper-sample .sample-setting { font-size: 14px; font-weight: 650; line-height: 1.45; margin-right: 3px; }
+.paper-sample small { display: block; font-size: 11px; line-height: 1.45; font-weight: 400; color: var(--folio-muted); }
+.paper-sample .sample-value { text-align: center; font: 400 21px/1.12 var(--font-display); letter-spacing: -.035em; }
+.paper-sample .sample-value small { font-family: var(--pub-font); letter-spacing: normal; }
+.paper-sample .sample-value:last-child { color: var(--folio-accent); }
+.sample-line { width: 23px; height: 2px; background: var(--folio-accent); position: relative; margin-top: 13px; }
+.sample-line::before, .sample-line::after {
+  position: absolute; top: 50%; transform: translateY(-50%); content: ""; width: 5px; height: 5px;
+  border: 1.5px solid var(--folio-accent); border-radius: 50%;
+}
+.sample-line::before { left: 0; background: var(--paper); }
+.sample-line::after { right: 0; background: var(--folio-accent); }
+.paper-sample:hover .sample-setting { text-decoration: underline; text-underline-offset: 3px; }
+
+.page-index {
+  position: sticky; top: 0; z-index: 6; display: block; padding: 0;
+  margin-inline: auto; border-block: 1px solid var(--folio-faint); background: var(--paper);
+}
+.index-links {
+  width: min(calc(100% - 32px), 982px); margin-inline: auto; padding-inline: 3px;
+  display: flex; align-items: stretch; justify-content: space-between; gap: clamp(12px, 2vw, 27px);
+  overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--folio-stroke) transparent;
+}
+.page-index .index-links a {
+  display: flex; flex: 0 0 auto; align-items: center; min-height: var(--folio-tab-height);
+  padding: 0 3px; border-bottom: 2px solid transparent; color: var(--folio-muted);
+  font-size: 14px; font-weight: 550; line-height: 1.2; text-decoration: none;
+}
+.page-index .index-links a[aria-current="location"] { color: var(--folio-accent); border-color: currentColor; }
+.page-index .index-links a:hover { color: var(--folio-accent); text-decoration: underline; }
+.page-index .index-links a:focus-visible { outline-offset: -3px; }
+
+.paper-section .figure-heading {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: end; gap: clamp(28px, 4vw, 64px); margin-bottom: clamp(20px, 2.7vw, 38px);
+}
+.paper-section .figure-heading h2 {
+  margin: 0; color: var(--folio-ink); text-align: left;
+  font: 400 clamp(36px, 3.7vw, 54px)/1.06 var(--font-display); letter-spacing: -.048em;
+  text-wrap: balance;
+}
+.paper-section .figure-heading p {
+  max-width: 54ch; margin: 0; color: var(--folio-muted); font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.5; text-wrap: pretty;
+}
+.publication h3 { text-wrap: balance; }
+.results-spread { border-block: 1px solid var(--folio-stroke); padding-block: 21px; }
+.results-spread.has-plot {
+  display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: clamp(20px, 3.3vw, 48px); align-items: start;
+}
+.retention-plot { --op-width: 72px; --pair-width: 87px; --plot-gap: 12px; min-width: 0; }
+.retention-plot figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0; color: var(--folio-ink); }
+.retention-plot h3 { font-size: 19px; font-weight: 650; line-height: 1.3; letter-spacing: -.025em; }
+.plot-legend, .plot-legend span { display: inline-flex; align-items: center; }
+.plot-legend { gap: 14px; color: var(--folio-muted); font-size: 13px; }
+.plot-legend span { gap: 6px; white-space: nowrap; }
+.dot, .plot-segment::before, .plot-segment::after {
+  box-sizing: border-box; width: 9px; height: 9px; border: 2px solid var(--folio-accent); border-radius: 50%;
+}
+.dot.vanilla, .plot-segment::before { background: var(--paper); }
+.dot.wrapped, .plot-segment::after { background: var(--folio-accent); }
+.plot-axis, .plot-row {
+  display: grid; grid-template-columns: var(--op-width) minmax(0, 1fr) var(--pair-width);
+  align-items: center; gap: var(--plot-gap); padding-inline: 8px;
+}
+.plot-axis { margin-top: 14px; color: var(--folio-muted); font-size: 11px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.plot-axis > div { position: relative; height: 1.35em; }
+.plot-axis > div span { position: absolute; transform: translateX(-50%); }
+.plot-axis > span:last-child { text-align: right; }
+.plot-group { margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--folio-faint); }
+.plot-group h4 { padding: 0 8px 3px; color: var(--folio-ink); font-size: 14px; font-weight: 650; line-height: 1.4; }
+.plot-row {
+  position: relative; width: 100%; min-height: 30px; margin: 0; border: 0; border-radius: 3px;
+  background: transparent; color: var(--folio-muted); font: 400 13px/1.25 var(--pub-font);
+  text-align: left; cursor: pointer;
+}
+.plot-row:hover { background: var(--folio-wash); }
+.plot-row[aria-pressed="true"] { color: var(--folio-ink); background: var(--folio-selected); }
+.plot-row[aria-pressed="true"] .plot-op { font-weight: 700; }
+.plot-row:focus-visible { z-index: 1; outline-offset: -2px; }
+.plot-track {
+  position: relative; align-self: stretch;
+  border-right: 1px solid var(--folio-faint);
+  background-image: linear-gradient(to right, var(--folio-faint) 1px, transparent 1px);
+  background-size: var(--tick-step) 100%;
+}
+.plot-segment {
+  position: absolute; left: var(--from); right: calc(100% - var(--to)); top: 50%;
+  height: 2px; transform: translateY(-50%); background: var(--folio-accent);
+}
+.plot-segment::before, .plot-segment::after { content: ""; position: absolute; top: 50%; }
+.plot-segment::before { left: 0; transform: translate(-50%, -50%); }
+.plot-segment::after { right: 0; transform: translate(50%, -50%); }
+.plot-values { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.plot-values b { color: var(--folio-accent); font-weight: 650; }
+.plot-jump { display: none; }
+
+.results-spread .result-exhibit {
+  padding: clamp(17px, 2vw, 30px); background: var(--folio-wash); border: 0;
+  border-radius: 3px; box-shadow: none;
+}
+.results-spread .result-exhibit h3 { margin: 0; color: var(--folio-ink); font-size: clamp(18px, 1.7vw, 23px); text-align: left; }
+.selection-gain { display: flex; align-items: center; gap: 13px; color: var(--folio-muted); font-size: 13px; line-height: 1.35; margin: 13px 0 19px; }
+.gain-number {
+  color: var(--folio-accent); font: 400 clamp(42px, 4.3vw, 61px)/1.02 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.055em;
+}
+.results-spread .result-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.results-spread .result-controls label {
+  display: grid; grid-template-columns: minmax(75px, .68fr) minmax(0, 1.32fr); align-items: center; gap: 5px;
+  color: var(--folio-muted); font-size: 13px; line-height: 1.3;
+}
+.result-controls select { width: 100%; min-height: 38px; }
+.results-spread .paper-table { margin-top: 18px; font-size: 13px; line-height: 1.45; }
+.results-spread .paper-table :is(td, th) { padding: 9px 4px; border-color: var(--folio-stroke); }
+.results-spread .paper-table th { padding-left: 0; font-weight: 500; }
+.results-spread .paper-table thead th { background: transparent; color: var(--folio-muted); }
+.results-spread .paper-table :is(td, th):last-child { padding-right: 0; color: var(--folio-accent); }
+.results-spread .browse-settings { justify-content: space-between; gap: 8px; padding: 12px 0 0; }
+.browse-settings output { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--folio-muted); }
+.results-spread .browse-settings button { min-height: 36px; padding: 5px 10px; }
+#interactive .data-source { margin-top: 9px; text-align: right; color: var(--folio-muted); font-size: 13px; }
+#interactive .data-source a, .retention-plot .plot-jump { color: var(--folio-accent); }
+#interactive [hidden] { display: none; }
+
+@media (max-width: 800px) {
+  .results-spread.has-plot { grid-template-columns: minmax(0, 1fr); }
+  .plot-row { min-height: 36px; }
+  .retention-plot .plot-jump { display: inline-flex; align-items: center; min-height: 40px; margin-top: 5px; font-size: 14px; }
+  .results-spread .result-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results-spread .result-controls label { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}
+@media (max-width: 700px) {
+  .masthead-actions { flex-direction: column; gap: 12px; margin-top: 12px; }
+  .paper-header .paper-sample { border: 0; padding: 0; }
+}
+@media (max-width: 640px) {
+  :root { --folio-tab-height: 43px; }
+  .paper-header { width: calc(100% - 28px); }
+  .paper-header h1 { font-size: clamp(30px, 8.1vw, 47px); line-height: 1.08; letter-spacing: -.047em; }
+  .paper-header .title-subject { display: block; font-size: clamp(22px, 6.6vw, 39px); line-height: 1.16; letter-spacing: -.04em; }
+  .paper-header .title-phrase { display: block; white-space: normal; }
+  .paper-header .paper-thesis { margin: 11px auto 15px; font-size: 17px; }
+  .paper-header .paper-resources { margin-top: 12px; }
+  .paper-header .paper-resource { min-height: 41px; padding-inline: 14px; }
+  .index-links { width: 100%; gap: 16px; padding-inline: 15px; scroll-padding-inline: 15px; }
+  .page-index .index-links a { font-size: 13px; }
+  .paper-section .figure-heading { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 19px; }
+  .paper-section .figure-heading h2 { max-width: 22ch; font-size: clamp(32px, 7.8vw, 44px); text-wrap: pretty; }
+  .paper-section .figure-heading p { font-size: 15px; }
+  .retention-plot { --op-width: 54px; --pair-width: 73px; --plot-gap: 8px; }
+  .plot-row { font-size: 12px; }
+  .plot-axis, .plot-row { padding-inline: 3px; }
+  .plot-group h4 { padding-inline: 3px; }
+  .plot-legend { font-size: 12px; gap: 9px; }
+  .results-spread .browse-settings button, .results-spread select { min-height: 42px; }
+}
+@media (max-width: 380px) {
+  .paper-header .title-subject { font-size: clamp(20px, 6.55vw, 25px); }
+  .paper-sample .sample-setting { margin-right: 0; }
+  .sample-setting small { font-size: 10px; white-space: nowrap; }
+  .paper-sample .sample-value { font-size: 19px; }
+  .sample-line { width: 16px; }
+  .paper-header .paper-sample { gap: 6px; }
+  .retention-plot figcaption { flex-wrap: wrap; gap: 4px 10px; }
+  .results-spread .result-controls { grid-template-columns: minmax(0, 1fr); }
+  .results-spread .result-controls label { grid-template-columns: 80px minmax(0, 1fr); }
+}
+
+/* The optional source plots retain their own scales and full-resolution originals. */
+#interactive { margin-bottom: 20px; }
+#results { margin-top: 0; }
+.original-comparisons { border-block: 1px solid var(--folio-stroke); }
+.original-comparisons summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 58px; padding: 10px 2px; cursor: pointer; list-style: none; color: var(--folio-accent);
+}
+.original-comparisons summary::-webkit-details-marker { display: none; }
+.original-comparisons summary h2 {
+  flex: 1; margin: 0; font: 600 clamp(16px, 1.7vw, 21px)/1.35 var(--pub-font);
+  text-align: left; letter-spacing: -.025em;
+}
+.original-comparisons summary span { font-size: 13px; }
+.original-comparisons summary::after { content: "+"; font: 400 22px/1 var(--pub-font); width: 15px; }
+.original-comparisons[open] summary::after { content: "−"; }
+.original-comparisons summary:hover h2 { color: var(--folio-accent); }
+.plot-jump, .return-to-row, .index-toggle { display: none; }
+.plot-pulse { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .plot-row[aria-pressed="true"] .plot-pulse {
+    display: block; position: absolute; inset: 0; opacity: 0; animation: follow-pair .52s ease-out;
+  }
+  .plot-pulse::before {
+    content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 10px;
+    transform: translate(-50%, -50%); border: 1.5px solid var(--folio-accent); border-radius: 50%;
+  }
+  @keyframes follow-pair {
+    0% { transform: translateX(0); opacity: 0; }
+    18% { opacity: .85; }
+    85% { opacity: .85; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+}
+@media (max-width: 800px) {
+  .retention-plot .plot-jump, .has-plot .return-to-row {
+    display: flex; align-items: center; width: fit-content; min-height: 37px;
+    margin: 1px 3px 4px auto; color: var(--folio-accent); font-size: 13px;
+  }
+  .has-plot .return-to-row { margin: 8px 0 -5px; }
+}
+@media (max-width: 640px) {
+  .plot-track, .plot-axis .axis-ticks { margin-right: 9px; }
+  .page-index.has-menu {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start;
+  }
+  .index-toggle:not([hidden]) {
+    display: inline-flex; gap: 6px; align-items: center; align-self: start; min-height: var(--folio-tab-height);
+    border: 0; border-right: 1px solid var(--folio-faint); padding: 0 11px 0 13px;
+    background: var(--paper); color: var(--folio-accent); font: 600 13px/1.3 var(--pub-font); cursor: pointer;
+  }
+  .index-toggle::after {
+    content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor; transform: translateY(-1px) rotate(45deg);
+  }
+  .index-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .index-toggle:focus-visible { outline-offset: -3px; }
+  .index-links { padding-inline: 10px; }
+  .page-index[data-menu-open] .index-toggle { justify-self: start; border-color: transparent; }
+  .page-index[data-menu-open] .index-links {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5px;
+    padding: 0 12px 6px; border-top: 1px solid var(--folio-faint); overflow: visible;
+  }
+  .page-index[data-menu-open] a { white-space: normal; }
+}
+@media (max-width: 640px) {
+  .page-index.has-menu:not([data-menu-open]) .index-links { overflow: visible; justify-content: start; }
+  .page-index.has-menu:not([data-menu-open]) .index-links a { display: none; }
+  .page-index.has-menu:not([data-menu-open]) .index-links a[aria-current],
+  .page-index.has-menu:not([data-menu-open]) .index-links:not(:has(a[aria-current])) a:first-child { display: flex; }
+}
