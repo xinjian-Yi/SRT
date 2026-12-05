@@ -61,6 +61,14 @@ The synthesizer turns past runs into outcome, trace and negative checks. The exe
 
 <h2 align="center">Comparison to vanilla evolution</h2>
 
+<p align="center"><a href="https://xinjian-yi.github.io/SRT/#interactive"><picture><source media="(max-width: 600px)" srcset="media/comparisons/retention-compact.png"><img src="media/comparisons/retention-overview.png" width="100%" alt="Retained accuracy on the same scale for all twelve benchmark and operator pairs. Every operator retains more with SRT. Open the interactive figure for the exact values."></picture></a></p>
+
+Each open dot is a vanilla operator. The filled dot shows the same operator with SRT. [Select an operator to compare retention, adaptation, erosion and CPI](https://xinjian-yi.github.io/SRT/#interactive).
+
+<details>
+<summary>Original retention plots by benchmark</summary>
+
+
 <p align="center">
   <strong>Lifelong AgentBench</strong>
 </p>
@@ -86,18 +94,15 @@ The synthesizer turns past runs into outcome, trace and negative checks. The exe
 </p>
 
 
+</details>
+
 <h2 align="center">Comparison to other safeguards</h2>
 
 <p align="center">
   <a href="https://xinjian-yi.github.io/SRT/#baselines"><img src="media/comparisons/figure-3.png" width="62%" alt="Figure 3. Erosion and adaptation on Lifelong AgentBench with SkillRL, compared with Vanilla, Replay and two CPE settings."></a>
 </p>
 
-<p align="center">
-  <a href="https://xinjian-yi.github.io/SRT/#interactive">Explore all twelve benchmark–operator settings</a>
-</p>
-
-
-<h2 align="center">A closer look at the evidence</h2>
+<h2 align="center">What do persistent tests catch or miss?</h2>
 
 | Study | What the paper found |
 | --- | --- |
