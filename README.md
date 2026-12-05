@@ -13,6 +13,14 @@
   <a href="https://arxiv.org/abs/2611.36802"><img src="media/link-arxiv.png" height="35" alt="arXiv"></a> &nbsp; <a href="https://github.com/xinjian-Yi/SRT/tree/main/SRT"><img src="media/link-github.png" height="35" alt="GitHub implementation"></a> &nbsp; <a href="https://xinjian-yi.github.io/SRT/method-figure.html"><img src="media/link-demo.png" height="35" alt="Open the interactive SRT method figure"></a>
 </p>
 
+<h2 align="center">Admission under a frozen behavioral contract</h2>
+
+<p align="center"><a href="https://xinjian-yi.github.io/SRT/method-figure.html"><picture><source media="(max-width: 600px)" srcset="media/method/contract-compact.webp"><source media="(prefers-reduced-motion: reduce)" srcset="media/method/contract-still.webp"><img src="media/method/contract-replay.webp" width="940" alt="Three articulated 3D robots illustrate Algorithm 1. The synthesizer prepares the fixed suite, the executor evaluates revisions, and the controller decides whether to admit the edit. Two of eight checks fail on the proposal. One is critical. The proposer receives the violations, and the first repair passes the same eight checks."></picture></a></p>
+
+The synthesizer caches the contract, the executor replays each revision, and the controller sends any repair request to the upstream proposer. Each row is one candidate and each column follows the same predicate across attempts. The controller computes the critical-failure fraction over the full suite. With eight checks and a threshold of 0.5, four critical failures still permit a repair if budget remains. Five trigger immediate rejection. [Rotate the three robots and explore all five decision paths](https://xinjian-yi.github.io/SRT/method-figure.html).
+
+On Lifelong AgentBench with SkillRL, **9%** of versions admitted after repair regressed on held-out old tasks with a frozen suite. The rate was **13%** when tests were regenerated from history on each attempt and **24%** when regeneration was conditioned on the candidate. [Table 13](https://arxiv.org/html/2611.36802v1#A3.T13).
+
 <p align="center">
   <a href="https://xinjian-yi.github.io/SRT/#film"><img src="media/film-poster.jpg" width="100%" alt="Play the 75-second paper film, narrated in Mandarin with English captions."></a>
 </p>
@@ -39,11 +47,11 @@ Figure 1 reports means over four operators. [Explore all twelve settings](https:
 
 </details>
 
-<h2 align="center">How SRT catches a hidden regression</h2>
+<h2 align="center">A worked example in passage reranking</h2>
 
-<p align="center"><a href="https://xinjian-yi.github.io/SRT/method-figure.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/method/admission-still.webp"><img src="media/method/admission.webp" width="880" alt="A frozen suite checks two reranker revisions. The first keeps the top answer but skips deduplication. The repaired trace passes all three predicates."></picture></a></p>
+<p align="center"><a href="https://xinjian-yi.github.io/SRT/reranker-example.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/method/admission-still.webp"><img src="media/method/admission.webp" width="880" alt="A frozen suite checks two reranker revisions. The first keeps the top answer but skips deduplication. The repaired trace passes all three predicates."></picture></a></p>
 
-The proposed reranker keeps the right answer first but returns passage B twice. SRT checks the execution trace as well as the outputs. The same three predicates run again after the proposer restores deduplication. [Replay the update or select a predicate to compare both revisions](https://xinjian-yi.github.io/SRT/method-figure.html).
+The proposed reranker keeps the right answer first but returns passage B twice. SRT checks the execution trace as well as the outputs. The same three predicates run again after the proposer restores deduplication. [Replay the update or select a predicate to compare both revisions](https://xinjian-yi.github.io/SRT/reranker-example.html).
 
 <h2 align="center">Overview</h2>
 
